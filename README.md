@@ -4,24 +4,25 @@ Online su https://chorefox.github.io (repository pubblico `chorefox/chorefox.git
 
 ## Pagine
 
-- `index.html`: home in inglese.
+- `index.html`: home in inglese. È «Una giornata a casa»: scorrendo passa la giornata, dalle 7:30 alla domenica sera; il cielo e la luce cambiano, la casa in sezione e l'iPhone mostrano l'app al lavoro, e Tea si muove come nell'app.
 - `it/index.html`: home in italiano. Chi ha il browser in italiano e apre la home inglese arriva qui, a meno che non abbia scelto «English».
 - `support.html`, `privacy.html`, `terms.html`: inglese e italiano nella stessa pagina; `lang.js` ne mostra una (con `#it` o `#en` nell'indirizzo si sceglie). App Store Connect usa `privacy.html` e `support.html`: questi nomi non vanno cambiati.
 - `404.html`: la pagina per gli indirizzi sbagliati.
 
 ## File
 
-- `style.css`: grafica e colori, gli stessi dell'app, in chiaro e in scuro.
-- `lang.js`: la lingua. `site.js`: il video, che si carica solo quando si preme play.
-- `img/`: schermate dell'app, disegni di Tea, icona e immagini di anteprima per i social (`og-en.jpg`, `og-it.jpg`).
-- `video/chorefox-demo.mp4`: il video demo da 45 secondi.
+- `casa.css` e `casa.js`: grafica e movimenti della home (casa, cielo, iPhone, Tea disegnata con gli stessi pezzi e gli stessi movimenti dell'app).
+- `style.css`: grafica e colori delle altre pagine, gli stessi dell'app, in chiaro e in scuro.
+- `lang.js`: la lingua. `site.js`: il lettore del video demo, oggi non usato da nessuna pagina.
+- `img/`: icona, badge, immagini di anteprima per i social (`og-en.jpg`, `og-it.jpg`); in `img/casa/` i disegni dell'app usati nella home (stanze, oggetti, reparti e i pezzi di Tea). Le schermate e i disegni della vecchia home (`screen-*.webp`, `demo-poster.webp`, `tea-gift.webp`, `tea-relax.webp`, `tea-shopping.webp`, `tea-trophy.webp`) sono ancora qui, ma nessuna pagina li usa più.
+- `video/chorefox-demo.mp4`: il video demo da 45 secondi; dalla nuova home non è più collegato.
 - `sitemap.xml` e `robots.txt`: per i motori di ricerca.
 
 Il badge «Download on the App Store» è quello ufficiale di Apple (in inglese e in italiano), preso dagli strumenti di marketing di Apple e salvato in `img/`: il sito non carica niente da altri server.
 
 ## Come si cambia
 
-Le pagine si generano con `strumenti/sito/genera_sito.py` (nella cartella del progetto): stessi testi in inglese e italiano, stessa testata e stesso piè di pagina ovunque. Si cambiano i testi lì (o `sorgenti/privacy_en.html` e `privacy_it.html` per la privacy), si lancia `python3 genera_sito.py` e la cartella `out` è il sito nuovo.
+Le pagine si generano con `strumenti/sito/genera_sito.py` (nella cartella del progetto): stessi testi in inglese e italiano, stessa testata e stesso piè di pagina ovunque. I testi della home sono in `sorgenti/casa/en.html` e `sorgenti/casa/it.html` (quelli dentro l'iPhone in `sorgenti/casa.js`), quelli delle altre pagine dentro `genera_sito.py` (per la privacy in `sorgenti/privacy_en.html` e `privacy_it.html`). Si lancia `python3 genera_sito.py` e la cartella `out` è il sito nuovo.
 
 ## Un dominio tuo, quando vorrai
 

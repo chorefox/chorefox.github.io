@@ -2,7 +2,7 @@
 <html lang="en" data-page="home">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>ChoreFox: chores and groceries, shared fairly</title>
@@ -10,7 +10,7 @@
   <meta name="apple-itunes-app" content="app-id=6831789258">
   <meta name="theme-color" content="#f2f0eb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://chorefox.github.io/">
   <link rel="alternate" hreflang="en" href="https://chorefox.github.io/">
   <link rel="alternate" hreflang="it" href="https://chorefox.github.io/it/">
@@ -29,223 +29,374 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="casa.css">
   <script src="lang.js"></script>
-  <script src="site.js" defer></script>
+  <script src="casa.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://chorefox.github.io/#brand", "name": "ChoreFox", "url": "https://chorefox.github.io/", "logo": "https://chorefox.github.io/img/icon.png", "email": "chorefoxapp@gmail.com", "contactPoint": {"@type": "ContactPoint", "email": "chorefoxapp@gmail.com", "contactType": "customer support", "availableLanguage": ["English", "Italian"]}, "sameAs": ["https://www.tiktok.com/@chorefox.homemanager", "https://www.instagram.com/chorefox.homecleaning/", "https://www.facebook.com/share/19KNqabffS/"]}, {"@type": "MobileApplication", "name": "ChoreFox", "operatingSystem": "iOS 26.1 or later", "applicationCategory": "HomeApplication", "description": "ChoreFox splits the housework fairly, tells each person what's due today and keeps one shared shopping list for the whole home. For iPhone.", "url": "https://chorefox.github.io/", "downloadUrl": "https://apps.apple.com/app/id6831789258", "installUrl": "https://apps.apple.com/app/id6831789258", "image": "https://chorefox.github.io/img/icon.png", "inLanguage": ["en", "it"], "publisher": {"@id": "https://chorefox.github.io/#brand"}, "author": {"@type": "Person", "name": "Igor Sanna"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./"><img src="img/icon-72.png" alt="" width="34" height="34">ChoreFox</a>
+  <nav aria-label="Main">
+    <a href="#storia">How it works</a>
+    <a href="#pro">Pro</a>
+    <a href="#domande">FAQ</a>
+    <a href="#contatti">Contact</a>
+    <a class="lang" href="it/" data-lang="it" lang="it" hreflang="it">Italiano</a>
+    <a class="cta" href="https://apps.apple.com/app/id6831789258">Get the app</a>
+  </nav>
+</header>
 
-  <header class="wrap top">
-    <a class="brand" href="./"><img src="img/icon-72.png" alt="" width="36" height="36">ChoreFox</a>
-    <nav aria-label="Main">
-      <a class="nav-extra" href="#how">How it works</a>
-      <a class="nav-extra" href="#pro">Pro</a>
-      <a class="nav-extra" href="#contact">Contact</a>
-      <a class="nav-extra" href="support.html">Support</a>
-      <a class="lang-link" href="it/" hreflang="it" lang="it" data-lang="it">Italiano</a>
-      <a class="button" href="https://apps.apple.com/app/id6831789258">Get the app</a>
-    </nav>
-  </header>
+<main id="main">
+<section id="storia" class="story" aria-label="A day at the Millers' home">
+  <div class="stage" id="stage">
+    <div class="sky"></div>
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <div class="moon"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <div class="ground"></div>
 
-  <main id="main">
-    <section class="wrap hero">
-      <div>
-        <h1>Stop reminding everyone to do their chores.</h1>
-        <p class="lead">ChoreFox splits the housework fairly, tells each person what&#x27;s due today and keeps one shared shopping list for the whole home.</p>
-        <div class="get">
-          <a class="badge" href="https://apps.apple.com/app/id6831789258"><img src="img/badge-app-store-en.svg" alt="Download on the App Store" width="168" height="56"></a>
-          <p class="note">Try it free for 7 days.<br>No account to create.</p>
-        </div>
-      </div>
-      <div class="stage">
-        <div class="phone"><img src="img/screen-today.webp" alt="ChoreFox&#x27;s Today screen: 2 of 7 chores done today, the week ahead and each room&#x27;s chores" width="660" height="1434"></div>
-        <img class="tea" src="img/tea-cleaning.webp" alt="" width="443" height="496">
-      </div>
-    </section>
-
-    <section class="wrap fair ruled" id="how" aria-labelledby="fair-title">
-      <h2 id="fair-title" hidden>A fair share for everyone</h2>
-      <div class="fair-bar" role="img" aria-label="This week&#x27;s work: Emma 35%, Jack 33%, Leo 32%. Balanced.">
-        <div class="share emma"><div class="who"><span class="avatar">E</span>Emma<span class="pct">35%</span></div><div class="seg"></div></div>
-        <div class="share jack"><div class="who"><span class="avatar">J</span>Jack<span class="pct">33%</span></div><div class="seg"></div></div>
-        <div class="share leo"><div class="who"><span class="avatar">L</span>Leo<span class="pct">32%</span></div><div class="seg"></div></div>
-      </div>
-      <div class="fair-foot">
-        <span class="balanced"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.6 10.4l2.9 2.9 5.9-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Balanced</span>
-        <p>Who Does What splits the week by how much work each chore takes, not by how many chores there are.</p>
-      </div>
-    </section>
-
-    <section class="wrap chapter">
-      <div class="copy">
-        <h2>Everyone gets their part</h2>
-        <p>A part has a name and a day, and nobody has to ask. Each person sees their own chores for today and gets one reminder a day, at the time they choose.</p>
-        <ul class="points">
-          <li>Repeating chores can go in turns: ChoreFox knows whose turn it is.</li>
-          <li>Kids earn points for every chore, and Tea the fox celebrates with them.</li>
-        </ul>
-      </div>
-      <div class="visual">
-        <div class="phone"><img src="img/screen-kitchen.webp" alt="A room in ChoreFox: the kitchen, its status bar and its chores, each with who does it" width="660" height="1434" loading="lazy"></div>
-      </div>
-    </section>
-
-    <section class="wrap chapter flip">
-      <div class="copy">
-        <h2>No more “who does more?”</h2>
-        <p>Redistribute Fairly shares the chores out by how much work each one takes. The leaderboard and the history show who did what, and when.</p>
-      </div>
-      <div class="visual">
-        <div class="phone"><img src="img/screen-who.webp" alt="Who Does What: this week&#x27;s effort is balanced between Emma, Jack and Leo" width="660" height="1434" loading="lazy"></div>
-        <div class="phone small"><img src="img/screen-leaderboard.webp" alt="The leaderboard: Jack is this week&#x27;s cleaning champion with 210 points" width="660" height="1434" loading="lazy"></div>
-        <img class="tea trophy" src="img/tea-trophy.webp" alt="" width="520" height="543" loading="lazy">
-      </div>
-    </section>
-
-    <section class="wrap chapter">
-      <div class="copy">
-        <h2>One shopping list for the whole home</h2>
-        <p>What you add, everyone sees right away, even while someone is at the store. Sort it by aisle or by room.</p>
-        <ul class="points">
-          <li>Chores like “Buy Toilet Paper” land on the list by themselves when they&#x27;re due.</li>
-          <li>Tap “I&#x27;m Going Shopping” and the others know it&#x27;s time to add what&#x27;s missing.</li>
-        </ul>
-      </div>
-      <div class="visual">
-        <div class="phone"><img src="img/screen-shopping.webp" alt="The shared shopping list, sorted by aisle" width="660" height="1414" loading="lazy"></div>
-        <img class="tea cart" src="img/tea-shopping.webp" alt="" width="620" height="463" loading="lazy">
-      </div>
-    </section>
-
-    <section class="wrap chapter flip">
-      <div class="copy">
-        <h2>Ready in about a minute</h2>
-        <p>Pick your rooms and the chores are already suggested: more than 150, each with how often to do it.</p>
-        <ul class="points">
-          <li>Tick chores off from the widget, on your Home Screen or Lock Screen.</li>
-          <li>Going away? Move a room&#x27;s chores to the day you&#x27;re back.</li>
-        </ul>
-      </div>
-      <div class="visual">
-        <div class="phone"><img src="img/screen-rooms.webp" alt="Rooms: each room has a bar that slowly empties until it&#x27;s time to clean" width="660" height="1434" loading="lazy"></div>
-        <div class="phone small"><img src="img/screen-widgets.webp" alt="ChoreFox widgets on the Home Screen" width="660" height="1414" loading="lazy"></div>
-      </div>
-    </section>
-
-    <section class="wrap">
-      <div class="watch">
-        <div class="player" data-video="video/chorefox-demo.mp4">
-          <img src="img/demo-poster.webp" alt="" width="540" height="960" loading="lazy">
-          <button class="play" type="button" aria-label="Play the 45-second video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
-        </div>
-        <div>
-          <h2>See how it works in 45 seconds</h2>
-          <p>Tea walks you through ChoreFox: rooms and chores, fair shares, the shopping list and the leaderboard.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap duo">
-      <div>
-        <h2>Simple and private</h2>
-        <p>No ads and no account to create: your name is all it takes. Your chores and lists are used only to make the app work, and you can delete everything from Settings.</p>
-        <a class="more" href="privacy.html">Read the Privacy Policy</a>
-      </div>
-      <div class="pro" id="pro">
-        <img class="tea" src="img/tea-gift.webp" alt="" width="410" height="512" loading="lazy">
-        <h2>One subscription for the whole home</h2>
-        <p>When one person turns on ChoreFox Pro, everyone in the home has it. Try it free for 7 days, then choose a monthly, 6-month or yearly plan. You can cancel anytime in your iPhone&#x27;s Settings.</p>
-      </div>
-    </section>
-
-    <section class="wrap faq" aria-labelledby="faq-title">
-      <div class="side">
-        <h2 id="faq-title">Questions</h2>
-        <p>Can't find yours? <a href="support.html">Support</a> has more answers, and you can write to us.</p>
-      </div>
-      <div>
-        <details>
-          <summary>Who is ChoreFox for?</summary>
-          <p>Anyone who shares a home: families, couples and roommates. It works for one person too.</p>
-        </details>
-        <details>
-          <summary>Does everyone in the home have to pay?</summary>
-          <p>No. One subscription covers the whole home: when one person turns on ChoreFox Pro, everyone in the home has it.</p>
-        </details>
-        <details>
-          <summary>How does the free trial work?</summary>
-          <p>Every plan starts with 7 days free. ChoreFox reminds you 2 days before the trial ends, and if you cancel before then in your iPhone&#x27;s Settings, you pay nothing.</p>
-        </details>
-        <details>
-          <summary>Do I need an account?</summary>
-          <p>No email and no password: your name is all it takes. If you change iPhone, your recovery key brings your data back.</p>
-        </details>
-        <details>
-          <summary>How do I invite the people I live with?</summary>
-          <p>Send them your home&#x27;s invite code from Settings. They open ChoreFox, type their name and choose “Join with a Code”.</p>
-        </details>
-        <details>
-          <summary>Is ChoreFox on Android or iPad?</summary>
-          <p>Not for now: ChoreFox is an iPhone app and needs iOS 26.1 or later.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
-      <div class="side">
-        <h2 id="contact-title">Contact us</h2>
-        <p>Questions, ideas or a problem? You&#x27;ll hear back from the person who makes ChoreFox, usually within a few days.</p>
-      </div>
-      <dl class="ways">
-        <div><dt>Email</dt><dd><a class="mail" href="mailto:chorefoxapp@gmail.com">chorefoxapp@gmail.com</a></dd></div>
-        <div><dt>From the app</dt><dd>Settings › Write to Us</dd></div>
-        <div><dt>Social</dt><dd><span class="social"><a href="https://www.tiktok.com/@chorefox.homemanager" rel="me noopener">TikTok</a><a href="https://www.instagram.com/chorefox.homecleaning/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/share/19KNqabffS/" rel="me noopener">Facebook</a></span></dd></div>
-      </dl>
-    </section>
-
-    <section class="wrap closing">
-      <div>
-        <h2>All done for today.</h2>
-        <p>Finally, time to relax.</p>
-        <div class="get">
-          <a class="badge" href="https://apps.apple.com/app/id6831789258"><img src="img/badge-app-store-en.svg" alt="Download on the App Store" width="168" height="56"></a>
-          <p class="note">Try it free for 7 days.</p>
-        </div>
-      </div>
-      <img class="tea" src="img/tea-relax.webp" alt="Tea the fox relaxing on a beach chair" width="638" height="550" loading="lazy">
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap foot ruled">
-      <div>
-        <a class="brand" href="./"><img src="img/icon-72.png" alt="" width="36" height="36">ChoreFox</a>
-        <p class="tagline">Chores and groceries, shared fairly. For iPhone.</p>
-      </div>
-      <div>
-        <h3>Help</h3>
-        <ul>
-          <li><a href="support.html">Support</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Use</a></li>
-          <li><a href="mailto:chorefoxapp@gmail.com">chorefoxapp@gmail.com</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Follow ChoreFox</h3>
-        <ul>
-          <li><a href="https://www.tiktok.com/@chorefox.homemanager" rel="me noopener">TikTok</a></li>
-          <li><a href="https://www.instagram.com/chorefox.homecleaning/" rel="me noopener">Instagram</a></li>
-          <li><a href="https://www.facebook.com/share/19KNqabffS/" rel="me noopener">Facebook</a></li>
-        </ul>
-      </div>
+    <!-- the words: always in their own zone, never over the scene -->
+    <div class="words" id="words">
+      <article class="w hero on" data-i="0">
+        <h1><span>Everyone does their part.</span> <span>Everyone gets more free time.</span></h1>
+        <p>ChoreFox splits the housework fairly, keeps one shopping list for the whole home and reminds each person what's theirs to do.</p>
+        <div class="dl"><a href="https://apps.apple.com/app/id6831789258"><img src="img/badge-app-store-en.svg" alt="Download on the App Store" width="156" height="52"></a><span>Try it free for 7 days.<br>No account to create.</span></div>
+        <div class="cue"><i></i>Scroll: spend a day at the Millers' home</div>
+      </article>
+      <article class="w" data-i="1">
+        <div class="when">7:30 AM <small>Tuesday</small></div>
+        <h2>Whose turn is it today?</h2>
+        <p>At the time you choose, a reminder lists the day's chores. Everyone sees their own, and nobody has to remind the others.</p>
+        <button class="try" data-act="task"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tick “Wash Dishes”</button>
+      </article>
+      <article class="w" data-i="2">
+        <div class="when">1:00 PM <small>Lunch break</small></div>
+        <h2>A truly fair split.</h2>
+        <p>Cleaning the bathroom takes longer than taking out the glass. ChoreFox takes that into account and shares the work so everyone puts in the same effort.</p>
+        <button class="try" data-act="fair"><svg viewBox="0 0 24 24"><path d="M20 8a8 8 0 00-14.3-2.5M4 4v4h4M4 16a8 8 0 0014.3 2.5M20 20v-4h-4"/></svg>Redistribute Fairly</button>
+      </article>
+      <article class="w" data-i="3">
+        <div class="when">6:30 PM <small>At the supermarket</small></div>
+        <h2>One list for everyone.</h2>
+        <p>Emma is at the supermarket. Whatever Jack adds from home shows up on her list right away, marked “new”.</p>
+        <button class="try" data-act="shop"><svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.4 10.2a2 2 0 002 1.6h7.6a2 2 0 001.9-1.4L21 8H7"/></svg>I'm Going Shopping</button>
+      </article>
+      <article class="w" data-i="4">
+        <div class="when">9:00 PM <small>The lights come on</small></div>
+        <h2>Every room has its own rhythm.</h2>
+        <p>Over 150 ready-made chores, each with its own frequency. Each room's bar empties as cleaning time gets closer.</p>
+        <button class="try" data-act="room"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/></svg>Clean the bathroom</button>
+      </article>
+      <article class="w" data-i="5">
+        <div class="when">8:00 PM <small>Sunday</small></div>
+        <h2>Every little bit counts.</h2>
+        <p>Even small chores earn points, more if they are done on time. And Tea celebrates whoever did the most.</p>
+        <p class="sample">The Millers, Emma, Jack and Leo are an example.</p>
+      </article>
     </div>
-    <div class="wrap legal">
-      <p>© 2026 Igor Sanna</p>
-      <p>Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+
+    <div class="house" id="house" aria-hidden="true">
+      <svg viewBox="0 0 1000 720" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop class="z1" offset="0"/><stop class="z2" offset="1"/></linearGradient>
+          <linearGradient id="gbeam" x1="0" y1="0" x2=".35" y2="1"><stop class="z3" offset="0" stop-opacity=".75"/><stop class="z3" offset="1" stop-opacity="0"/></linearGradient>
+          <radialGradient id="glamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3A8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFC978" stop-opacity=".38"/><stop offset="1" stop-color="#FFC978" stop-opacity="0"/></radialGradient>
+          <linearGradient id="wk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF4EC"/><stop offset="1" stop-color="#DAE7DA"/></linearGradient>
+          <linearGradient id="wb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9F2F0"/><stop offset="1" stop-color="#D6E5E2"/></linearGradient>
+          <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0EBF6"/><stop offset="1" stop-color="#E0D8EC"/></linearGradient>
+          <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F0E5"/><stop offset="1" stop-color="#E8DFCC"/></linearGradient>
+          <linearGradient id="wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8ECDF"/><stop offset="1" stop-color="#EFDBC6"/></linearGradient>
+          <linearGradient id="we" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2EADF"/><stop offset="1" stop-color="#E5D8C6"/></linearGradient>
+          <linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6D2B9"/><stop offset="1" stop-color="#F0E3D0"/></linearGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DEC096"/><stop offset="1" stop-color="#C8A477"/></linearGradient>
+          <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E1E5DE"/><stop offset="1" stop-color="#CCD3CA"/></linearGradient>
+          <g id="bush"><circle cx="40" cy="700" r="26"/><circle cx="72" cy="690" r="32"/><circle cx="102" cy="706" r="20"/><circle cx="930" cy="702" r="22"/><circle cx="958" cy="688" r="30"/><circle cx="990" cy="704" r="22"/></g>
+          <mask id="mout"><rect width="1000" height="720" fill="#fff"/><g fill="#000"><rect x="104" y="222" width="248" height="206"/><rect x="368" y="222" width="272" height="206"/><rect x="656" y="222" width="240" height="206"/><rect x="104" y="446" width="284" height="244"/><rect x="404" y="446" width="300" height="244"/><rect x="720" y="446" width="176" height="244"/></g></mask>
+        </defs>
+        <rect x="730" y="64" width="46" height="112" fill="#A65A3A"/><rect x="722" y="56" width="62" height="14" rx="3" fill="#8F4B2F"/>
+        <polygon points="30,212 500,32 970,212" fill="#C0663F"/>
+        <polygon points="30,212 500,32 500,72 104,212" fill="#D27C54"/>
+        <polygon points="500,32 970,212 896,212 500,72" fill="#AE5A39"/>
+        <polygon points="104,212 500,72 896,212" fill="url(#wa)"/>
+        <path d="M150 196 L500 74 L850 196" fill="none" stroke="#000" stroke-opacity=".05" stroke-width="10"/>
+        <circle cx="500" cy="150" r="29" fill="#FBF7F0"/><circle cx="500" cy="150" r="22" fill="url(#gsky)"/>
+        <path d="M478 150h44M500 128v44" stroke="#FBF7F0" stroke-width="4"/>
+        <rect x="88" y="206" width="824" height="494" fill="#E8D6BD"/>
+        <rect x="88" y="206" width="824" height="16" fill="#DCC6A6"/>
+        <rect x="88" y="428" width="824" height="18" fill="#DCC6A6"/>
+        <rect x="912" y="428" width="84" height="15" rx="2" fill="#DCC6A6"/>
+        <rect x="104" y="222" width="248" height="206" fill="url(#wb)"/>
+        <rect x="368" y="222" width="272" height="206" fill="url(#wd)"/>
+        <rect x="656" y="222" width="240" height="206" fill="url(#wl)"/>
+        <rect x="104" y="446" width="284" height="244" fill="url(#wk)"/>
+        <rect x="404" y="446" width="300" height="244" fill="url(#wv)"/>
+        <rect x="720" y="446" width="176" height="244" fill="url(#we)"/>
+        <g fill="#000" opacity=".07"><rect x="104" y="222" width="248" height="9"/><rect x="368" y="222" width="272" height="9"/><rect x="656" y="222" width="240" height="9"/><rect x="104" y="446" width="284" height="9"/><rect x="404" y="446" width="300" height="9"/><rect x="720" y="446" width="176" height="9"/><rect x="104" y="222" width="7" height="206"/><rect x="368" y="222" width="7" height="206"/><rect x="656" y="222" width="7" height="206"/><rect x="104" y="446" width="7" height="244"/><rect x="404" y="446" width="7" height="244"/><rect x="720" y="446" width="7" height="244"/></g>
+        <rect x="104" y="406" width="248" height="22" fill="url(#tile)"/>
+        <rect x="368" y="406" width="272" height="22" fill="url(#wood)"/>
+        <rect x="656" y="406" width="240" height="22" fill="url(#tile)"/>
+        <rect x="104" y="666" width="284" height="24" fill="url(#tile)"/>
+        <rect x="404" y="666" width="300" height="24" fill="url(#wood)"/>
+        <rect x="720" y="666" width="176" height="24" fill="url(#wood)"/>
+        <g fill="#fff" opacity=".55"><rect x="104" y="404" width="248" height="3"/><rect x="368" y="404" width="272" height="3"/><rect x="656" y="404" width="240" height="3"/><rect x="104" y="664" width="284" height="3"/><rect x="404" y="664" width="300" height="3"/><rect x="720" y="664" width="176" height="3"/></g>
+        <g>
+          <rect x="124" y="248" width="72" height="76" rx="10" fill="#FBF8F2"/><rect x="130" y="254" width="60" height="64" rx="6" fill="url(#gsky)"/><path d="M160 254v64M130 286h60" stroke="#FBF8F2" stroke-width="4"/><rect x="118" y="323" width="84" height="6" rx="3" fill="#F2EBDF"/>
+          <rect x="386" y="246" width="84" height="80" rx="10" fill="#FBF8F2"/><rect x="392" y="252" width="72" height="68" rx="6" fill="url(#gsky)"/><path d="M428 252v68" stroke="#FBF8F2" stroke-width="4"/><rect x="380" y="325" width="96" height="6" rx="3" fill="#F2EBDF"/>
+          <rect x="676" y="250" width="64" height="70" rx="10" fill="#FBF8F2"/><rect x="682" y="256" width="52" height="58" rx="6" fill="url(#gsky)"/><path d="M682 285h52" stroke="#FBF8F2" stroke-width="4"/><rect x="670" y="319" width="76" height="6" rx="3" fill="#F2EBDF"/>
+          <rect x="128" y="476" width="96" height="84" rx="10" fill="#FBF8F2"/><rect x="134" y="482" width="84" height="72" rx="6" fill="url(#gsky)"/><path d="M176 482v72" stroke="#FBF8F2" stroke-width="4"/><rect x="122" y="559" width="108" height="6" rx="3" fill="#F2EBDF"/>
+          <rect x="470" y="472" width="140" height="96" rx="10" fill="#FBF8F2"/><rect x="476" y="478" width="128" height="84" rx="6" fill="url(#gsky)"/><path d="M540 478v84M476 520h128" stroke="#FBF8F2" stroke-width="4"/><rect x="464" y="567" width="152" height="6" rx="3" fill="#F2EBDF"/>
+          <rect x="792" y="540" width="80" height="126" rx="6" fill="#B8845A"/><rect x="806" y="552" width="52" height="30" rx="4" fill="url(#gsky)"/><rect x="804" y="594" width="56" height="60" rx="4" fill="#A9764D"/><circle cx="861" cy="610" r="4" fill="#F1D39C"/>
+        </g>
+        <g class="z4" fill="url(#gbeam)">
+          <polygon points="130,318 190,318 232,406 172,406"/>
+          <polygon points="392,320 464,320 506,406 434,406"/>
+          <polygon points="682,314 734,314 768,406 716,406"/>
+          <polygon points="134,554 218,554 262,666 178,666"/>
+          <polygon points="476,562 604,562 656,666 528,666"/>
+        </g>
+        <g id="lamps">
+          <g><line x1="228" y1="222" x2="228" y2="244" stroke="#6B5D4F" stroke-width="2"/><path d="M211 258 219 244h18l8 14z" fill="#F3E2C4"/><circle cx="228" cy="260" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="228" cy="264" r="90" fill="url(#glamp)"/></g>
+          <g><line x1="504" y1="222" x2="504" y2="244" stroke="#6B5D4F" stroke-width="2"/><path d="M487 258 495 244h18l8 14z" fill="#F3E2C4"/><circle cx="504" cy="260" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="504" cy="264" r="100" fill="url(#glamp)"/></g>
+          <g><line x1="790" y1="222" x2="790" y2="244" stroke="#6B5D4F" stroke-width="2"/><path d="M773 258 781 244h18l8 14z" fill="#F3E2C4"/><circle cx="790" cy="260" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="790" cy="264" r="90" fill="url(#glamp)"/></g>
+          <g><line x1="288" y1="446" x2="288" y2="470" stroke="#6B5D4F" stroke-width="2"/><path d="M271 484 279 470h18l8 14z" fill="#F3E2C4"/><circle cx="288" cy="486" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="288" cy="490" r="100" fill="url(#glamp)"/></g>
+          <g><line x1="664" y1="446" x2="664" y2="470" stroke="#6B5D4F" stroke-width="2"/><path d="M647 484 655 470h18l8 14z" fill="#F3E2C4"/><circle cx="664" cy="486" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="664" cy="490" r="110" fill="url(#glamp)"/></g>
+          <g><line x1="808" y1="446" x2="808" y2="470" stroke="#6B5D4F" stroke-width="2"/><path d="M791 484 799 470h18l8 14z" fill="#F3E2C4"/><circle cx="808" cy="486" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="808" cy="490" r="80" fill="url(#glamp)"/></g>
+        </g>
+        <rect x="80" y="700" width="840" height="20" rx="2" fill="#CDB698"/>
+        <use href="#bush" fill="#6F8A4B"/>
+        <g fill="#93AE6C"><circle cx="64" cy="676" r="12"/><circle cx="34" cy="690" r="9"/><circle cx="950" cy="674" r="11"/><circle cx="924" cy="694" r="8"/></g>
+        <g class="z6" fill="#151430" mask="url(#mout)"><polygon points="30,212 500,32 970,212"/><rect x="730" y="56" width="54" height="120"/><rect x="88" y="206" width="824" height="494"/><rect x="80" y="700" width="840" height="20"/><rect x="912" y="428" width="84" height="15"/><use href="#bush"/></g>
+        <g class="z7" fill="#FFB45E"><rect x="104" y="222" width="248" height="206"/><rect x="368" y="222" width="272" height="206"/><rect x="656" y="222" width="240" height="206"/><rect x="104" y="446" width="284" height="244"/><rect x="404" y="446" width="300" height="244"/><rect x="720" y="446" width="176" height="244"/></g>
+      </svg>
+
+      <img class="obj z8" src="img/casa/room/bathroom.webp" alt="">
+      <img class="obj z9" src="img/casa/room/bedroom.webp" alt="">
+      <img class="obj z10" src="img/casa/room/laundry.webp" alt="">
+      <img class="obj z11" src="img/casa/room/balcony.webp" alt="">
+      <img class="obj z12" src="img/casa/obj/kitchen_sink.webp" alt="">
+      <img class="obj" id="dishes" src="img/casa/obj/dishes.webp" alt="">
+      <img class="obj z13" src="img/casa/room/kitchen.webp" alt="">
+      <img class="obj z14" src="img/casa/room/living.webp" alt="">
+      <img class="obj z15" src="img/casa/obj/potted_plant.webp" alt="">
+      <canvas id="teaH" aria-hidden="true"></canvas>
+
+      <div class="chips z16" data-room="bath"></div>
+      <div class="chips z17" data-room="bed"></div>
+      <div class="chips z18" data-room="laundry"></div>
+      <div class="chips z19" data-room="kitchen"></div>
+      <div class="chips z20" data-room="living"></div>
+      <div class="chips z21" data-room="entrance"></div>
+
+      <div class="bat z22" data-room="bath"><i><b></b></i></div>
+      <div class="bat z23" data-room="bed"><i><b></b></i></div>
+      <div class="bat z24" data-room="laundry"><i><b></b></i></div>
+      <div class="bat z25" data-room="balcony"><i><b></b></i></div>
+      <div class="bat z26" data-room="kitchen"><i><b></b></i></div>
+      <div class="bat z27" data-room="living"><i><b></b></i></div>
+
+      <div class="tok" id="tokE">E<img class="bag" src="img/casa/obj/laundry_basket.webp" alt=""></div>
+      <div class="tok" id="tokJ">J</div>
+      <div class="tok" id="tokL">L</div>
+      <div class="fx" id="fx"></div>
     </div>
+
+    <div class="pshadow"></div>
+    <!-- phone -->
+    <div class="phone" id="phone" role="group" aria-label="Preview of the ChoreFox app">
+     <div class="vp"><div class="glass" id="glass">
+      <div class="island"></div>
+      <div class="sb" id="sb"><span id="clk">7:31</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.3-1.4C13.4 1.4 10.8.3 8 .3S2.6 1.4.7 3.2L2 4.6c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.4 0 2.6.5 3.5 1.4l1.3-1.4C11.5 4.6 9.8 3.9 8 3.9S4.5 4.6 3.2 5.8l1.3 1.4c.9-.9 2.1-1.4 3.5-1.4zm0 3.5c-.6 0-1.1.2-1.5.6L8 11.5l1.5-1.6c-.4-.4-.9-.6-1.5-.6z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2"/><rect x="24.5" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></div>
+
+      <!-- lock screen -->
+      <div class="s lock on" data-s="0">
+        <div class="lt">Tuesday, March 10</div>
+        <div class="lh">7:30</div>
+        <div class="note" id="note"><img src="img/icon-72.png" alt=""><div class="z28"><div class="nt"><b>ChoreFox</b><span>now</span></div><p><b>Miller Home</b><br>Today it's your turn: Wash Dishes and 2 more tasks.</p></div></div>
+        <div class="lb"><span><svg viewBox="0 0 24 24"><path d="M9 2h6l-1 7h3l-7 13 1-9H8z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4zM12 9a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/></svg></span></div>
+      </div>
+
+      <!-- today -->
+      <div class="s" data-s="1">
+        <p class="psub z29">Good morning, Emma</p>
+        <h3 class="ptitle">Miller Home <span class="z30">⌄</span></h3>
+        <div class="pc week">
+          <div class="on"><small>TUE</small><b>10</b><i></i></div><div><small>WED</small><b>11</b><i></i></div><div><small>THU</small><b>12</b><i></i></div><div><small>FRI</small><b>13</b><i class="z31"></i></div><div><small>SAT</small><b>14</b><i></i></div><div><small>SUN</small><b>15</b><i></i></div><div><small>MON</small><b>16</b><i></i></div>
+        </div>
+        <div class="pc prog">
+          <div class="top2"><img src="img/casa/tea-cleaning.webp" alt=""><div><h4 id="tdN">2 of 7 done today</h4><p class="psub" id="tdS">Still 2 overdue and 3 for today</p></div></div>
+          <div class="bar3"><i id="b3a"></i><i class="z32"></i><i id="b3c"></i></div>
+          <div class="lg"><span class="z33">done</span><span class="z34">overdue</span><span class="z35">for today</span></div>
+          <div class="pt"><span><svg viewBox="0 0 24 24" fill="#7767B4"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg><span id="tdP">80</span> points this week · Level 4</span><span class="z36"><svg viewBox="0 0 24 24" fill="#E5893A"><path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>5</span></div>
+        </div>
+        <div class="z37"><b class="z38">To Do</b><span class="z39">Expand All</span></div>
+        <div class="pc rc">
+          <div class="rh"><img src="img/casa/room/kitchen.webp" alt=""><div class="z28"><div class="z40"><b>Kitchen</b><span class="st" id="kSt">● 1 due today</span></div><div class="rb"><i id="kBar"></i></div></div></div>
+          <div class="row" id="taskRow"><button class="ck hint" id="taskBtn" aria-label="Mark as done: Wash Dishes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="t"><b>Wash Dishes</b><small>Dishes · <span id="taskWhen">Due today</span></small></div><span class="av aE">E</span><img class="thumb" src="img/casa/obj/dishes.webp" alt=""></div>
+        </div>
+        <div class="pc rc">
+          <div class="rh"><img src="img/casa/room/bathroom.webp" alt=""><div class="z28"><div class="z40"><b>Bathroom</b><span class="st z41">● 1 overdue</span></div><div class="rb"><i class="z42"></i></div></div></div>
+          <div class="row"><span class="ck red"></span><div class="t"><b>Change Towels</b><small>Towels · <span class="z41">Overdue by 1 day</span></small></div><span class="av aJ">J</span><img class="thumb" src="img/casa/obj/towels.webp" alt=""></div>
+        </div>
+        <div class="toast" id="toast1">+15 points · done on the day</div>
+      </div>
+
+      <!-- who does what -->
+      <div class="s who" data-s="2">
+        <div class="nav"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></span><b>Who Does What</b></div>
+        <div class="pc z43"><div class="seg z44"><span>Custom</span><span class="on">Automatic</span></div></div>
+        <p class="cap">Weekly effort</p>
+        <div class="pc eff">
+          <div class="stt" id="effS"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 21h22zm-1 7h2v6h-2zm0 8h2v2h-2z"/></svg><span>Emma does almost everything</span></div>
+          <div class="bars"><i id="eE"></i><i id="eJ"></i><i id="eL"></i></div>
+          <div class="lg"><span class="z45">Emma <b id="pE">65</b>%</span><span class="z46">Jack <b id="pJ">25</b>%</span><span class="z47">Leo <b id="pL">10</b>%</span></div>
+          <button class="fair hint" id="fairBtn"><svg viewBox="0 0 24 24"><path d="M20 8a8 8 0 00-14.3-2.5M4 4v4h4M4 16a8 8 0 0014.3 2.5M20 20v-4h-4"/></svg>Redistribute Fairly</button>
+        </div>
+        <p class="cap">Kitchen</p>
+        <div class="pc">
+          <div class="row"><div class="t"><b>Wash Dishes</b><small>Every day</small></div><span class="av aE" data-sw="J">E</span><span class="nm">You</span></div>
+          <div class="row"><div class="t"><b>Sweep Floor</b><small>Every week</small></div><span class="av aE" data-sw="E">E</span><span class="nm">You</span></div>
+        </div>
+        <p class="cap">Bathroom</p>
+        <div class="pc">
+          <div class="row"><div class="t"><b>Clean Toilet</b><small>Every week</small></div><span class="av aE" data-sw="L">E</span><span class="nm">You</span></div>
+          <div class="row"><div class="t"><b>Change Towels</b><small>Every week</small></div><span class="av aJ" data-sw="E">J</span><span class="nm">Jack</span></div>
+        </div>
+      </div>
+
+      <!-- shopping (Emma) -->
+      <div class="s" data-s="3">
+        <p class="psub z48">Miller Home</p>
+        <h3 class="ptitle">Shopping</h3>
+        <div class="pc add"><i>+</i>Add something…</div>
+        <div class="often">Often <span>+ Milk ×2</span><span>+ Coffee</span><span>+ Bread</span></div>
+        <div class="z49"><b class="z50">To Buy</b><span id="shopN">6</span></div>
+        <div class="ais"><img src="img/casa/aisle/produce.webp" alt="">Fruit &amp; Vegetables</div>
+        <div class="pc"><div class="row"><span class="circ"></span><div class="t"><b class="z51">Cherry tomatoes</b></div><span class="av aL">L</span></div><div class="row"><span class="circ"></span><div class="t"><b class="z51">Bananas</b></div><span class="qty">×6</span><span class="av aJ">J</span></div></div>
+        <div class="ais"><img src="img/casa/aisle/dairy.webp" alt="">Dairy &amp; Eggs</div>
+        <div class="pc"><div class="row"><span class="circ"></span><div class="t"><b class="z51">Milk</b><small>Semi-skimmed</small></div><span class="qty">×2</span><span class="av aJ">J</span></div><div class="slot" id="slotE"><div class="row" id="yogE"><span class="circ"></span><div class="t"><b class="z51">Yogurt <span class="new">new</span></b></div><span class="av aJ">J</span></div></div><div class="row"><span class="circ"></span><div class="t"><b class="z51">Eggs</b></div><span class="qty">×6</span><span class="av aE">E</span></div></div>
+        <div class="ais"><img src="img/casa/aisle/household.webp" alt="">Home &amp; Cleaning</div>
+        <div class="pc"><div class="row"><span class="circ"></span><div class="t"><b class="z51">Toilet Paper</b><small class="z52">Task: Buy Toilet Paper</small></div><span class="qty">×2</span></div></div>
+        <button class="go hint" id="goBtn"><svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.4 10.2a2 2 0 002 1.6h7.6a2 2 0 001.9-1.4L21 8H7"/><circle cx="10" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg><span>I'm Going Shopping</span></button>
+      </div>
+
+      <!-- rooms -->
+      <div class="s" data-s="4">
+        <p class="psub z48">Miller Home</p>
+        <h3 class="ptitle">Rooms</h3>
+        <div class="grid2" id="roomGrid"></div>
+      </div>
+
+      <!-- leaderboard -->
+      <div class="s" data-s="5">
+        <h3 class="ptitle z53">Leaderboard</h3>
+        <div class="seg3"><span class="on">This week</span><span>This month</span><span>All time</span></div>
+        <div class="pc champ"><img src="img/casa/tea-coppa.webp" alt=""><div><h4>Jack is the cleaning champion!</h4><p class="z54"><svg viewBox="0 0 24 24" fill="#7767B4"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg>95 points</p><p class="z55"><svg viewBox="0 0 24 24" fill="#5A9C7A"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg>8 tasks</p><p class="z56"><svg viewBox="0 0 24 24" fill="#E5893A"><path d="M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>5 days in a row</p></div></div>
+        <p class="z57">Your level</p>
+        <div class="pc lvl"><span class="z58">Level 4 </span><b>Dust Catcher</b><div class="pb"><i></i></div><span class="z59">180 points to level 5</span></div>
+        <p class="z57">Leaderboard</p>
+        <div class="pc lb">
+          <div class="row"><span class="n">1</span><span class="av aJ">J</span><div class="t"><b>Jack</b><small>Level 5 · Cloth Ace</small><div class="gb z60"></div></div><div class="sc">95<small>8 tasks</small></div></div>
+          <div class="row"><span class="n">2</span><span class="av aE">E</span><div class="t"><b>Emma (you)</b><small>Level 4 · Dust Catcher</small><div class="gb z61"></div></div><div class="sc">80<small>7 tasks</small></div></div>
+          <div class="row"><span class="n">3</span><span class="av aL">L</span><div class="t"><b>Leo</b><small>Level 3 · Tea's Helper</small><div class="gb z62"></div></div><div class="sc">35<small>3 tasks</small></div></div>
+        </div>
+      </div>
+
+      <div class="tabs" id="tabs"><span data-t="1"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg>Today<em class="bd">5</em></span><span data-t="4"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>Rooms</span><span data-t="3"><svg viewBox="0 0 24 24"><path d="M2 3h3l2.6 11.2A2 2 0 009.5 16h8.2a2 2 0 001.9-1.5L21.5 7H6.3"/><circle cx="10" cy="20" r="1.8"/><circle cx="17.5" cy="20" r="1.8"/></svg>Shopping</span><span data-t="5"><svg viewBox="0 0 24 24"><path d="M7 3h10v3h4v2a5 5 0 01-4.6 5A5 5 0 0113 16v2h3v3H8v-3h3v-2a5 5 0 01-3.4-3A5 5 0 013 8V6h4zm-2 5a3 3 0 002 2.8V8zm14 0h-2v2.8A3 3 0 0019 8z"/></svg>Leaderboard</span></div>
+      <div class="hi"></div>
+     </div></div>
+    </div>
+
+    <!-- Jack's phone -->
+    <div class="phone2" id="phone2" aria-hidden="true">
+     <div class="vp"><div class="glass">
+      <div class="island"></div>
+      <div class="sb"><span>18:36</span><span class="ic"><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="14" height="8" rx="2"/></svg></span></div>
+      <div class="s on z63">
+        <p class="psub z48">Miller Home</p>
+        <h3 class="ptitle">Shopping</h3>
+        <div class="banner"><svg viewBox="0 0 24 24"><path d="M2 3h3l2.6 11.2A2 2 0 009.5 16h8.2a2 2 0 001.9-1.5L21.5 7H6.3"/><circle cx="10" cy="20" r="1.8"/><circle cx="17.5" cy="20" r="1.8"/></svg>Emma is shopping</div>
+        <div class="pc add z64"><i>+</i><span id="typeJ" class="typed"></span></div>
+        <div class="ais"><img src="img/casa/aisle/dairy.webp" alt="">Dairy &amp; Eggs</div>
+        <div class="ais"><img src="img/casa/aisle/produce.webp" alt="">Fruit &amp; Vegetables</div>
+        <div class="pc"><div class="row"><span class="circ"></span><div class="t"><b class="z51">Cherry tomatoes</b></div><span class="av aL">L</span></div><div class="row"><span class="circ"></span><div class="t"><b class="z51">Bananas</b></div><span class="qty">×6</span><span class="av aJ">J</span></div></div>
+        <div class="ais"><img src="img/casa/aisle/dairy.webp" alt="">Dairy &amp; Eggs</div>
+        <div class="pc"><div class="row"><span class="circ"></span><div class="t"><b class="z51">Milk</b></div><span class="qty">×2</span><span class="av aJ">J</span></div><div class="slot" id="slotJ"><div class="row"><span class="circ"></span><div class="t"><b class="z51">Yogurt</b></div><span class="av aJ">J</span></div></div><div class="row"><span class="circ"></span><div class="t"><b class="z51">Eggs</b></div><span class="qty">×6</span><span class="av aE">E</span></div></div>
+      </div>
+      <div class="tabs"><span><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg>Today</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>Rooms</span><span class="on"><svg viewBox="0 0 24 24"><path d="M2 3h3l2.6 11.2A2 2 0 009.5 16h8.2a2 2 0 001.9-1.5L21.5 7H6.3"/><circle cx="10" cy="20" r="1.8"/><circle cx="17.5" cy="20" r="1.8"/></svg>Shopping</span><span><svg viewBox="0 0 24 24"><path d="M7 3h10v3h4v2a5 5 0 01-4.6 5A5 5 0 0113 16v2h3v3H8v-3h3v-2a5 5 0 01-3.4-3A5 5 0 013 8V6h4zm-2 5a3 3 0 002 2.8V8zm14 0h-2v2.8A3 3 0 0019 8z"/></svg>Leaderboard</span></div>
+      <div class="hi"></div>
+     </div></div>
+    </div>
+  </div>
+
+  <div class="steps" aria-hidden="true"><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+</section>
+
+<section id="pro" class="pro">
+  <div class="wrap">
+    <div>
+      <h2>One subscription. For the whole home.</h2>
+      <p>When one person turns on ChoreFox Pro, everyone at home uses it, without paying again. Choose monthly, 6-month or yearly.</p>
+      <div class="facts">
+        <div><b>7</b><span>days free to try it</span></div>
+        <div><b>1</b><span>person pays, the whole home uses it</span></div>
+        <div><b>2</b><span>homes covered by one subscription</span></div>
+      </div>
+      <a class="btn" href="https://apps.apple.com/app/id6831789258">Try it free for 7 days</a>
+      <span class="note2">Cancel anytime in your iPhone's Settings.</span>
+    </div>
+    <canvas id="teaB" aria-label="Tea relaxing under a beach umbrella" role="img"></canvas>
+  </div>
+</section>
+
+<section id="domande" class="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <div>
+      <details><summary>How do I start?</summary><p>Download the app, type your name and create your home: Tea helps you choose the rooms and the chores. Then invite the people you live with by sending them your home's code.</p></details>
+      <details><summary>Do I need an account?</summary><p>No, just your name. The app saves a recovery key in your iCloud Keychain on its own, so you get everything back when you change iPhone.</p></details>
+      <details><summary>Who has to pay?</summary><p>Just one person. When they turn on Pro, everyone in the home uses it. One subscription covers up to 2 homes.</p></details>
+      <details><summary>How long is the free trial?</summary><p>7 days, free. We remind you 2 days before the trial ends, and you can cancel anytime in your iPhone's Settings.</p></details>
+      <details><summary>Is it on Android too?</summary><p>For now ChoreFox is only for iPhone.</p></details>
+      <details><summary>How can I get help?</summary><p>In the app, under Settings › Write to Us, or by writing to chorefoxapp@gmail.com.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contatti" class="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="side">
+      <h2 id="contact-title">Contact us</h2>
+      <p>Questions, ideas or a problem? You'll hear back from the person who makes ChoreFox, usually within a few days.</p>
+    </div>
+    <dl class="ways">
+      <div><dt>Email</dt><dd><a href="mailto:chorefoxapp@gmail.com">chorefoxapp@gmail.com</a></dd></div>
+      <div><dt>From the app</dt><dd>Settings › Write to Us</dd></div>
+      <div><dt>Social</dt><dd class="social"><a href="https://www.tiktok.com/@chorefox.homemanager" rel="me noopener">TikTok</a><a href="https://www.instagram.com/chorefox.homecleaning/" rel="me noopener">Instagram</a><a href="https://www.facebook.com/share/19KNqabffS/" rel="me noopener">Facebook</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="closing" aria-label="Download ChoreFox">
+  <div class="wrap">
+    <div>
+      <h2>All done for today.</h2>
+      <p>The chores are shared, the shopping is on the list and Tea is enjoying the evening. Tomorrow it starts again, everyone with their part.</p>
+      <a href="https://apps.apple.com/app/id6831789258"><img class="z65" src="img/badge-app-store-en.svg" alt="Download on the App Store" width="168" height="56"></a>
+    </div>
+    <canvas id="teaW" role="img" aria-label="Tea waving"></canvas>
+  </div>
+  <footer class="foot">
+    <a class="brand" href="./"><img src="img/icon-72.png" alt="" width="30" height="30">ChoreFox</a>
+    <a href="support.html#en">Support</a>
+    <a href="privacy.html#en">Privacy</a>
+    <a href="terms.html#en">Terms of Use</a>
+    <a href="mailto:chorefoxapp@gmail.com">chorefoxapp@gmail.com</a>
   </footer>
+  <p class="legal">© 2026 Igor Sanna. Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+</section>
+</main>
 </body>
 </html>
