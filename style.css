@@ -1073,3 +1073,77 @@ html.show-it .t-en {
     width: 150px;
   }
 }
+
+/* ---------- Contact ---------- */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 6vw, 96px);
+  padding-top: clamp(80px, 11vw, 150px);
+}
+
+.contact h2 {
+  font-size: var(--step-3);
+  line-height: 1.08;
+}
+
+.contact .side p {
+  max-width: 26em;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.ways {
+  margin: 0;
+}
+
+.ways div {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ways div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.ways dt {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.ways dd {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ways .mail {
+  overflow-wrap: anywhere;
+}
+
+.ways .social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+@media (max-width: 900px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .ways div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
