@@ -1,95 +1,238 @@
 <!doctype html>
-<html lang="en" data-title-it="ChoreFox">
+<html lang="en" data-page="home">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ChoreFox</title>
-  <meta name="description" content="ChoreFox: keep your home clean and in shape, one small task at a time.">
-  <link rel="icon" href="favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>ChoreFox: chores and groceries, shared fairly</title>
+  <meta name="description" content="ChoreFox splits the housework fairly, tells each person what&#x27;s due today and keeps one shared shopping list for the whole home. For iPhone.">
+  <meta name="apple-itunes-app" content="app-id=6831789258">
+  <meta name="theme-color" content="#f2f0eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://chorefox.github.io/">
+  <link rel="alternate" hreflang="en" href="https://chorefox.github.io/">
+  <link rel="alternate" hreflang="it" href="https://chorefox.github.io/it/">
+  <link rel="alternate" hreflang="x-default" href="https://chorefox.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ChoreFox">
+  <meta property="og:title" content="ChoreFox: chores and groceries, shared fairly">
+  <meta property="og:description" content="ChoreFox splits the housework fairly, tells each person what&#x27;s due today and keeps one shared shopping list for the whole home. For iPhone.">
+  <meta property="og:url" content="https://chorefox.github.io/">
+  <meta property="og:image" content="https://chorefox.github.io/img/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tea the fox and the Today screen of ChoreFox">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <script src="lang.js"></script>
+  <script src="site.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://chorefox.github.io/#brand", "name": "ChoreFox", "url": "https://chorefox.github.io/", "logo": "https://chorefox.github.io/img/icon.png", "email": "chorefoxapp@gmail.com", "sameAs": ["https://www.tiktok.com/@chorefox.homemanager", "https://www.instagram.com/chorefox.homecleaning/", "https://www.facebook.com/share/19KNqabffS/"]}, {"@type": "MobileApplication", "name": "ChoreFox", "operatingSystem": "iOS 26.1 or later", "applicationCategory": "HomeApplication", "description": "ChoreFox splits the housework fairly, tells each person what's due today and keeps one shared shopping list for the whole home. For iPhone.", "url": "https://chorefox.github.io/", "downloadUrl": "https://apps.apple.com/app/id6831789258", "installUrl": "https://apps.apple.com/app/id6831789258", "image": "https://chorefox.github.io/img/icon.png", "inLanguage": ["en", "it"], "publisher": {"@id": "https://chorefox.github.io/#brand"}, "author": {"@type": "Person", "name": "Igor Sanna"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
 </head>
 <body>
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="./"><img src="icon.png" alt=""> ChoreFox</a>
-      <nav>
-        <a href="privacy.html">Privacy</a>
-        <a href="support.html"><span class="t-en">Support</span><span class="t-it">Supporto</span></a>
-      </nav>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="img/icon-72.png" alt="" width="36" height="36">ChoreFox</a>
+    <nav aria-label="Main">
+      <a class="nav-extra" href="#how">How it works</a>
+      <a class="nav-extra" href="#pro">Pro</a>
+      <a class="nav-extra" href="support.html">Support</a>
+      <a class="lang-link" href="it/" hreflang="it" lang="it" data-lang="it">Italiano</a>
+      <a class="button" href="https://apps.apple.com/app/id6831789258">Get the app</a>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <p class="lang"><a href="#en">English</a> · <a href="#it">Italiano</a></p>
-
-    <section id="en" lang="en">
-      <div class="hero">
-        <img src="icon.png" alt="The ChoreFox icon: Tea the fox in a little house">
-        <h1>ChoreFox</h1>
-        <p>Keep your home clean and in shape, one small task at a time.</p>
-        <span class="pill">Coming soon to the App Store</span>
-      </div>
-
-      <div class="features">
-        <div class="feature">
-          <h3>Every room, its tasks</h3>
-          <p>Add your rooms and things: the app suggests what to do and how often.</p>
-        </div>
-        <div class="feature">
-          <h3>One home, more people</h3>
-          <p>Invite the people you live with and share the tasks, even taking turns.</p>
-        </div>
-        <div class="feature">
-          <h3>Reminders and widget</h3>
-          <p>Always know what's due today, right from your Home Screen.</p>
-        </div>
-        <div class="feature">
-          <h3>Points and levels</h3>
-          <p>Every task you do earns points, and Tea celebrates with you.</p>
+  <main id="main">
+    <section class="wrap hero">
+      <div>
+        <h1>Stop reminding everyone to do their chores.</h1>
+        <p class="lead">ChoreFox splits the housework fairly, tells each person what&#x27;s due today and keeps one shared shopping list for the whole home.</p>
+        <div class="get">
+          <a class="badge" href="https://apps.apple.com/app/id6831789258"><img src="img/badge-app-store-en.svg" alt="Download on the App Store" width="168" height="56"></a>
+          <p class="note">Try it free for 7 days.<br>No account to create.</p>
         </div>
       </div>
-
-      <p class="note">No ads and no account to create: your name is all it takes.</p>
-      <p class="note"><a href="privacy.html#en">Privacy Policy</a> · <a href="support.html#en">Support</a></p>
+      <div class="stage">
+        <div class="phone"><img src="img/screen-today.webp" alt="ChoreFox&#x27;s Today screen: 2 of 7 chores done today, the week ahead and each room&#x27;s chores" width="660" height="1434"></div>
+        <img class="tea" src="img/tea-cleaning.webp" alt="" width="443" height="496">
+      </div>
     </section>
 
-    <hr class="sep">
-
-    <section id="it" lang="it">
-      <div class="hero">
-        <img src="icon.png" alt="L'icona di ChoreFox: Tea, la volpe, in una casetta">
-        <h1>ChoreFox</h1>
-        <p>Tieni la casa pulita e in ordine, una piccola attività alla volta.</p>
-        <span class="pill">Presto sull'App Store</span>
+    <section class="wrap fair ruled" id="how" aria-labelledby="fair-title">
+      <h2 id="fair-title" hidden>A fair share for everyone</h2>
+      <div class="fair-bar" role="img" aria-label="This week&#x27;s work: Emma 35%, Jack 33%, Leo 32%. Balanced.">
+        <div class="share emma"><div class="who"><span class="avatar">E</span>Emma<span class="pct">35%</span></div><div class="seg"></div></div>
+        <div class="share jack"><div class="who"><span class="avatar">J</span>Jack<span class="pct">33%</span></div><div class="seg"></div></div>
+        <div class="share leo"><div class="who"><span class="avatar">L</span>Leo<span class="pct">32%</span></div><div class="seg"></div></div>
       </div>
+      <div class="fair-foot">
+        <span class="balanced"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.6 10.4l2.9 2.9 5.9-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Balanced</span>
+        <p>Who Does What splits the week by how much work each chore takes, not by how many chores there are.</p>
+      </div>
+    </section>
 
-      <div class="features">
-        <div class="feature">
-          <h3>Ogni stanza, le sue attività</h3>
-          <p>Aggiungi stanze e oggetti: l'app ti suggerisce cosa fare e ogni quanto.</p>
+    <section class="wrap chapter">
+      <div class="copy">
+        <h2>Everyone gets their part</h2>
+        <p>A part has a name and a day, and nobody has to ask. Each person sees their own chores for today and gets one reminder a day, at the time they choose.</p>
+        <ul class="points">
+          <li>Repeating chores can go in turns: ChoreFox knows whose turn it is.</li>
+          <li>Kids earn points for every chore, and Tea the fox celebrates with them.</li>
+        </ul>
+      </div>
+      <div class="visual">
+        <div class="phone"><img src="img/screen-kitchen.webp" alt="A room in ChoreFox: the kitchen, its status bar and its chores, each with who does it" width="660" height="1434" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="wrap chapter flip">
+      <div class="copy">
+        <h2>No more “who does more?”</h2>
+        <p>Redistribute Fairly shares the chores out by how much work each one takes. The leaderboard and the history show who did what, and when.</p>
+      </div>
+      <div class="visual">
+        <div class="phone"><img src="img/screen-who.webp" alt="Who Does What: this week&#x27;s effort is balanced between Emma, Jack and Leo" width="660" height="1434" loading="lazy"></div>
+        <div class="phone small"><img src="img/screen-leaderboard.webp" alt="The leaderboard: Jack is this week&#x27;s cleaning champion with 210 points" width="660" height="1434" loading="lazy"></div>
+        <img class="tea trophy" src="img/tea-trophy.webp" alt="" width="520" height="543" loading="lazy">
+      </div>
+    </section>
+
+    <section class="wrap chapter">
+      <div class="copy">
+        <h2>One shopping list for the whole home</h2>
+        <p>What you add, everyone sees right away, even while someone is at the store. Sort it by aisle or by room.</p>
+        <ul class="points">
+          <li>Chores like “Buy Toilet Paper” land on the list by themselves when they&#x27;re due.</li>
+          <li>Tap “I&#x27;m Going Shopping” and the others know it&#x27;s time to add what&#x27;s missing.</li>
+        </ul>
+      </div>
+      <div class="visual">
+        <div class="phone"><img src="img/screen-shopping.webp" alt="The shared shopping list, sorted by aisle" width="660" height="1414" loading="lazy"></div>
+        <img class="tea cart" src="img/tea-shopping.webp" alt="" width="620" height="463" loading="lazy">
+      </div>
+    </section>
+
+    <section class="wrap chapter flip">
+      <div class="copy">
+        <h2>Ready in about a minute</h2>
+        <p>Pick your rooms and the chores are already suggested: more than 150, each with how often to do it.</p>
+        <ul class="points">
+          <li>Tick chores off from the widget, on your Home Screen or Lock Screen.</li>
+          <li>Going away? Move a room&#x27;s chores to the day you&#x27;re back.</li>
+        </ul>
+      </div>
+      <div class="visual">
+        <div class="phone"><img src="img/screen-rooms.webp" alt="Rooms: each room has a bar that slowly empties until it&#x27;s time to clean" width="660" height="1434" loading="lazy"></div>
+        <div class="phone small"><img src="img/screen-widgets.webp" alt="ChoreFox widgets on the Home Screen" width="660" height="1414" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="watch">
+        <div class="player" data-video="video/chorefox-demo.mp4">
+          <img src="img/demo-poster.webp" alt="" width="540" height="960" loading="lazy">
+          <button class="play" type="button" aria-label="Play the 45-second video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
         </div>
-        <div class="feature">
-          <h3>Una casa, più persone</h3>
-          <p>Invita chi vive con te e dividete le attività, anche a turno.</p>
-        </div>
-        <div class="feature">
-          <h3>Promemoria e widget</h3>
-          <p>Sai sempre cosa c'è da fare oggi, anche dalla schermata Home.</p>
-        </div>
-        <div class="feature">
-          <h3>Punti e livelli</h3>
-          <p>Ogni attività fatta vale punti, e Tea festeggia con te.</p>
+        <div>
+          <h2>See how it works in 45 seconds</h2>
+          <p>Tea walks you through ChoreFox: rooms and chores, fair shares, the shopping list and the leaderboard.</p>
         </div>
       </div>
+    </section>
 
-      <p class="note">Niente pubblicità e nessun account da creare: basta il tuo nome.</p>
+    <section class="wrap duo">
+      <div>
+        <h2>Simple and private</h2>
+        <p>No ads and no account to create: your name is all it takes. Your chores and lists are used only to make the app work, and you can delete everything from Settings.</p>
+        <a class="more" href="privacy.html">Read the Privacy Policy</a>
+      </div>
+      <div class="pro" id="pro">
+        <img class="tea" src="img/tea-gift.webp" alt="" width="410" height="512" loading="lazy">
+        <h2>One subscription for the whole home</h2>
+        <p>When one person turns on ChoreFox Pro, everyone in the home has it. Try it free for 7 days, then choose a monthly, 6-month or yearly plan. You can cancel anytime in your iPhone&#x27;s Settings.</p>
+      </div>
+    </section>
+
+    <section class="wrap faq" aria-labelledby="faq-title">
+      <div class="side">
+        <h2 id="faq-title">Questions</h2>
+        <p>Can't find yours? <a href="support.html">Support</a> has more answers, and you can write to us.</p>
+      </div>
+      <div>
+        <details>
+          <summary>Who is ChoreFox for?</summary>
+          <p>Anyone who shares a home: families, couples and roommates. It works for one person too.</p>
+        </details>
+        <details>
+          <summary>Does everyone in the home have to pay?</summary>
+          <p>No. One subscription covers the whole home: when one person turns on ChoreFox Pro, everyone in the home has it.</p>
+        </details>
+        <details>
+          <summary>How does the free trial work?</summary>
+          <p>Every plan starts with 7 days free. ChoreFox reminds you 2 days before the trial ends, and if you cancel before then in your iPhone&#x27;s Settings, you pay nothing.</p>
+        </details>
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>No email and no password: your name is all it takes. If you change iPhone, your recovery key brings your data back.</p>
+        </details>
+        <details>
+          <summary>How do I invite the people I live with?</summary>
+          <p>Send them your home&#x27;s invite code from Settings. They open ChoreFox, type their name and choose “Join with a Code”.</p>
+        </details>
+        <details>
+          <summary>Is ChoreFox on Android or iPad?</summary>
+          <p>Not for now: ChoreFox is an iPhone app and needs iOS 26.1 or later.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap closing">
+      <div>
+        <h2>All done for today.</h2>
+        <p>Finally, time to relax.</p>
+        <div class="get">
+          <a class="badge" href="https://apps.apple.com/app/id6831789258"><img src="img/badge-app-store-en.svg" alt="Download on the App Store" width="168" height="56"></a>
+          <p class="note">Try it free for 7 days.</p>
+        </div>
+      </div>
+      <img class="tea" src="img/tea-relax.webp" alt="Tea the fox relaxing on a beach chair" width="638" height="550" loading="lazy">
     </section>
   </main>
 
-  <footer class="wrap">
-    © 2026 Igor Sanna · <a href="privacy.html">Privacy</a> · <a href="support.html"><span class="t-en">Support</span><span class="t-it">Supporto</span></a>
+  <footer>
+    <div class="wrap foot ruled">
+      <div>
+        <a class="brand" href="./"><img src="img/icon-72.png" alt="" width="36" height="36">ChoreFox</a>
+        <p class="tagline">Chores and groceries, shared fairly. For iPhone.</p>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="mailto:chorefoxapp@gmail.com">chorefoxapp@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow ChoreFox</h3>
+        <ul>
+          <li><a href="https://www.tiktok.com/@chorefox.homemanager" rel="me noopener">TikTok</a></li>
+          <li><a href="https://www.instagram.com/chorefox.homecleaning/" rel="me noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/share/19KNqabffS/" rel="me noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap legal">
+      <p>© 2026 Igor Sanna</p>
+      <p>Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+    </div>
   </footer>
 </body>
 </html>

@@ -1,94 +1,221 @@
 <!doctype html>
-<html lang="en" data-title-it="Supporto – ChoreFox">
+<html lang="en" data-page="doc" data-title-it="Supporto – ChoreFox">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Support – ChoreFox</title>
-  <meta name="description" content="Help and frequently asked questions about the ChoreFox app.">
-  <link rel="icon" href="favicon.png">
+  <meta name="description" content="Help and answers about ChoreFox: inviting your home, reminders, the widget, ChoreFox Pro and your data.">
+  <meta name="apple-itunes-app" content="app-id=6831789258">
+  <meta name="theme-color" content="#f2f0eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://chorefox.github.io/support.html">
+  <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <script src="lang.js"></script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="./"><img src="icon.png" alt=""> ChoreFox</a>
-      <nav>
-        <a href="privacy.html">Privacy</a>
-        <a href="support.html" aria-current="page"><span class="t-en">Support</span><span class="t-it">Supporto</span></a>
-      </nav>
-    </div>
+  <a class="skip" href="#main"><span class="t-en">Skip to content</span><span class="t-it" lang="it">Vai al contenuto</span></a>
+
+  <header class="wrap top">
+    <a class="brand" href="./" data-home><img src="img/icon-72.png" alt="" width="36" height="36">ChoreFox</a>
+    <nav aria-label="Main">
+      <a class="nav-extra" href="support.html" aria-current="page"><span class="t-en">Support</span><span class="t-it" lang="it">Supporto</span></a>
+      <a class="nav-extra" href="privacy.html"><span class="t-en">Privacy</span><span class="t-it" lang="it">Privacy</span></a>
+      <a class="lang-link t-en" href="#it" hreflang="it" lang="it" data-lang="it">Italiano</a>
+      <a class="lang-link t-it" href="#en" hreflang="en" lang="en" data-lang="en">English</a>
+      <a class="button" href="https://apps.apple.com/app/id6831789258"><span class="t-en">Get the app</span><span class="t-it" lang="it">Scarica l'app</span></a>
+    </nav>
   </header>
 
-  <main class="wrap doc">
-    <p class="lang"><a href="#en">English</a> · <a href="#it">Italiano</a></p>
-
-    <!-- ===================== ENGLISH ===================== -->
+  <main id="main" class="wrap doc">
     <section id="en" lang="en">
       <h1>Support</h1>
-      <p class="updated">Need help, found a problem or have an idea?</p>
-
-      <div class="box">
-        <p>Write to <a href="mailto:chorefoxapp@gmail.com">chorefoxapp@gmail.com</a>: we usually answer within a few days. If you can, include your iPhone model and iOS version.</p>
+      <p class="lead">Need help, found a problem or have an idea? Write to <a href="mailto:chorefoxapp@gmail.com">chorefoxapp@gmail.com</a>, or from the app in Settings → Write to Us. We usually answer within a few days.</p>
+      <h2>Getting started</h2>
+      <div class="qa">
+      <details>
+        <summary>How do I invite the people I live with?</summary>
+        <p>In Settings, under “Invite the people you live with”, you find your home's invite code: send it to them. They open ChoreFox, type their name and choose “Join with a Code”.</p>
+      </details>
+      <details>
+        <summary>Can I use ChoreFox on my own?</summary>
+        <p>Yes. Pick your rooms and ChoreFox suggests the chores and how often to do them, and reminds you when they're due.</p>
+      </details>
+      <details>
+        <summary>How do I add the widget?</summary>
+        <p>Touch and hold an empty area of the Home Screen, tap “Edit” at the top, then “Add Widget”. Search for ChoreFox, choose a size and tap “Add Widget”.</p>
+      </details>
+      <details>
+        <summary>I don't get the reminders</summary>
+        <p>Check that notifications are allowed in iOS Settings → Notifications → ChoreFox, and that “Daily reminder” is turned on in the app's Settings.</p>
+      </details>
       </div>
-
-      <h2>Frequently asked questions</h2>
-
-      <h3>I changed iPhone: how do I get my data back?</h3>
-      <p>If you use the same Apple ID with iCloud Keychain turned on, the app recognizes you when it opens and offers to continue. Otherwise tap “Already used ChoreFox? Recover your data” and type your recovery key: on your old iPhone you find it in Settings → Recovery Key.</p>
-
-      <h3>I lost my recovery key</h3>
-      <p>If you still have your old iPhone, you find it in Settings → Recovery Key. If you lost it together with the phone, unfortunately we can't recover the account: to protect your privacy the app uses no email or password. But if someone else lives in your home, you can join the shared home again with the invite code they give you.</p>
-
-      <h3>How do I invite someone to my home?</h3>
-      <p>In Settings, under “Invite someone”, you find the home's invite code: send it to the person you want to invite. They open ChoreFox, choose “Join with a Code” and type it.</p>
-
-      <h3>How do I leave or delete a home?</h3>
-      <p>In Settings choose “Leave Home”. If you're the only member, you'll find “Delete Home” in its place.</p>
-
-      <h3>How do I delete all my data?</h3>
-      <p>In Settings choose “Delete My Data”. What happens to the data is explained in the <a href="privacy.html#en">Privacy Policy</a>.</p>
-
-      <h3>I don't get the reminders</h3>
-      <p>Check that notifications are allowed in iOS Settings → Notifications → ChoreFox, and that “Daily reminder” is turned on in the app's Settings.</p>
+      <h2>Sharing the chores</h2>
+      <div class="qa">
+      <details>
+        <summary>How does ChoreFox split the chores fairly?</summary>
+        <p>In Who Does What, the app shares the chores so that everyone has about the same effort each week, measured with the leaderboard points; the heaviest chores go in turns. If you change who does a chore, it stays that way.</p>
+      </details>
+      <details>
+        <summary>How do points work?</summary>
+        <p>Every chore you tick off earns points: chores that come round less often are worth more, and there's a bonus for doing them on time. Points add up to levels, and the leaderboard shows this week, this month and all time.</p>
+      </details>
+      </div>
+      <h2>ChoreFox Pro</h2>
+      <div class="qa">
+      <details>
+        <summary>Does everyone in the home have to pay?</summary>
+        <p>No. One subscription covers the whole home: when one person turns on Pro, everyone in that home has it. One subscription can cover up to 2 homes, which you choose in Settings.</p>
+      </details>
+      <details>
+        <summary>How does the free trial work?</summary>
+        <p>Every plan starts with 7 days free. ChoreFox reminds you 2 days before the trial ends, and if you cancel before then, you pay nothing.</p>
+      </details>
+      <details>
+        <summary>How do I cancel?</summary>
+        <p>On your iPhone, go to Settings → [your name] → Subscriptions → ChoreFox, or tap “Manage Subscription” in the app's Settings. Pro stays on until the end of the period you paid for.</p>
+      </details>
+      <details>
+        <summary>What happens when Pro ends?</summary>
+        <p>If nobody in the home has Pro any more, the home is paused: rooms, chores and history stay saved, and it opens again as soon as someone turns Pro back on.</p>
+      </details>
+      <details>
+        <summary>I changed iPhone and Pro is gone</summary>
+        <p>Open ChoreFox and tap “Restore Purchases” on the subscription screen, using the same Apple Account you subscribed with.</p>
+      </details>
+      </div>
+      <h2>Your data</h2>
+      <div class="qa">
+      <details>
+        <summary>I changed iPhone: how do I get my data back?</summary>
+        <p>If you use the same Apple Account with iCloud Keychain turned on, the app recognizes you when it opens and offers to continue. Otherwise tap “Already used ChoreFox? Recover your data” and type your recovery key: on your old iPhone you find it in Settings → Recovery Key.</p>
+      </details>
+      <details>
+        <summary>I lost my recovery key</summary>
+        <p>If you still have your old iPhone, you find it in Settings → Recovery Key. If you lost it together with the phone, unfortunately we can't recover the account: to protect your privacy the app uses no email or password. But if someone else lives in your home, you can join it again with the invite code they give you.</p>
+      </details>
+      <details>
+        <summary>How do I leave or delete a home?</summary>
+        <p>In Settings choose “Leave Home”. If you're the only member, you'll find “Delete Home” in its place.</p>
+      </details>
+      <details>
+        <summary>How do I delete all my data?</summary>
+        <p>In Settings choose “Delete My Data”. What happens to the data is explained in the <a href="privacy.html">Privacy Policy</a>.</p>
+      </details>
+      </div>
     </section>
 
-    <hr class="sep">
-
-    <!-- ===================== ITALIANO ===================== -->
     <section id="it" lang="it">
       <h1>Supporto</h1>
-      <p class="updated">Serve aiuto, hai trovato un problema o hai un'idea?</p>
-
-      <div class="box">
-        <p>Scrivi a <a href="mailto:chorefoxapp@gmail.com">chorefoxapp@gmail.com</a>: di solito rispondiamo entro pochi giorni. Se puoi, indica il modello di iPhone e la versione di iOS.</p>
+      <p class="lead">Serve aiuto, hai trovato un problema o hai un'idea? Scrivi a <a href="mailto:chorefoxapp@gmail.com">chorefoxapp@gmail.com</a>, oppure dall'app in Impostazioni → Scrivici. Di solito rispondiamo entro pochi giorni.</p>
+      <h2>Per iniziare</h2>
+      <div class="qa">
+      <details>
+        <summary>Come invito chi vive con me?</summary>
+        <p>In Impostazioni, alla voce «Invita chi vive con te», trovi il codice invito della casa: mandalo a chi vuoi invitare. Apre ChoreFox, scrive il suo nome e sceglie «Entra con un codice».</p>
+      </details>
+      <details>
+        <summary>Posso usare ChoreFox da solo o da sola?</summary>
+        <p>Sì. Scegli le stanze e ChoreFox ti suggerisce le faccende e ogni quanto farle, e ti ricorda quando è ora.</p>
+      </details>
+      <details>
+        <summary>Come aggiungo il widget?</summary>
+        <p>Tieni premuto su uno spazio vuoto della schermata Home, tocca «Modifica» in alto, poi «Aggiungi widget». Cerca ChoreFox, scegli la misura e tocca «Aggiungi widget».</p>
+      </details>
+      <details>
+        <summary>Non ricevo i promemoria</summary>
+        <p>Controlla che le notifiche siano consentite in Impostazioni di iOS → Notifiche → ChoreFox, e che il «Promemoria giornaliero» sia attivo nelle Impostazioni dell'app.</p>
+      </details>
       </div>
-
-      <h2>Domande frequenti</h2>
-
-      <h3>Ho cambiato iPhone: come ritrovo i miei dati?</h3>
-      <p>Se usi lo stesso ID Apple con il Portachiavi iCloud attivo, all'apertura l'app ti riconosce e ti propone di continuare. Altrimenti tocca «Hai già usato ChoreFox? Recupera i tuoi dati» e inserisci la tua chiave di recupero: sul vecchio iPhone la trovi in Impostazioni → Chiave di recupero.</p>
-
-      <h3>Ho perso la chiave di recupero</h3>
-      <p>Se hai ancora il vecchio iPhone, la trovi in Impostazioni → Chiave di recupero. Se invece l'hai persa insieme al telefono, purtroppo non possiamo recuperare l'account: per proteggere la tua privacy l'app non usa email né password. Se però un'altra persona vive nella tua stessa casa, puoi rientrare nella casa condivisa con il codice invito che ti dà.</p>
-
-      <h3>Come invito qualcuno nella mia casa?</h3>
-      <p>In Impostazioni, alla voce «Invita qualcuno», trovi il codice invito della casa: mandalo a chi vuoi invitare. L'altra persona apre ChoreFox, sceglie «Entra con un codice» e lo inserisce.</p>
-
-      <h3>Come esco da una casa o la elimino?</h3>
-      <p>In Impostazioni scegli «Esci dalla casa». Se sei l'unico membro, al suo posto trovi «Elimina la casa».</p>
-
-      <h3>Come cancello tutti i miei dati?</h3>
-      <p>In Impostazioni scegli «Elimina i miei dati». Cosa succede ai dati è spiegato nell'<a href="privacy.html">informativa sulla privacy</a>.</p>
-
-      <h3>Non ricevo i promemoria</h3>
-      <p>Controlla che le notifiche siano consentite in Impostazioni di iOS → Notifiche → ChoreFox, e che il «Promemoria giornaliero» sia attivo nelle Impostazioni dell'app.</p>
+      <h2>Dividere le faccende</h2>
+      <div class="qa">
+      <details>
+        <summary>Come fa ChoreFox a dividere le faccende in modo equo?</summary>
+        <p>In Chi fa cosa, l'app divide le faccende perché ognuno abbia più o meno lo stesso impegno ogni settimana, misurato con i punti della classifica; le più pesanti vanno a turno. Se cambi chi fa una faccenda, la tua scelta resta.</p>
+      </details>
+      <details>
+        <summary>Come funzionano i punti?</summary>
+        <p>Ogni faccenda che segni come fatta vale punti: quelle che tornano meno spesso valgono di più, e c'è un bonus se le fai in tempo. I punti fanno salire di livello, e la classifica mostra la settimana, il mese e da sempre.</p>
+      </details>
+      </div>
+      <h2>ChoreFox Pro</h2>
+      <div class="qa">
+      <details>
+        <summary>Devono pagare tutti in casa?</summary>
+        <p>No. Un solo abbonamento copre tutta la casa: quando una persona attiva Pro, ce l'hanno tutti in quella casa. Un abbonamento copre al massimo 2 case, che scegli nelle Impostazioni.</p>
+      </details>
+      <details>
+        <summary>Come funziona la prova gratuita?</summary>
+        <p>Ogni piano inizia con 7 giorni gratis. ChoreFox ti avvisa 2 giorni prima della fine e, se disdici prima, non paghi niente.</p>
+      </details>
+      <details>
+        <summary>Come disdico?</summary>
+        <p>Sull'iPhone vai in Impostazioni → [il tuo nome] → Abbonamenti → ChoreFox, oppure tocca «Gestisci abbonamento» nelle Impostazioni dell'app. Pro resta attivo fino alla fine del periodo già pagato.</p>
+      </details>
+      <details>
+        <summary>Cosa succede quando Pro finisce?</summary>
+        <p>Se in casa nessuno ha più Pro, la casa va in pausa: stanze, faccende e storico restano salvati, e si riapre appena qualcuno riattiva Pro.</p>
+      </details>
+      <details>
+        <summary>Ho cambiato iPhone e Pro non c'è più</summary>
+        <p>Apri ChoreFox e tocca «Ripristina acquisti» nella schermata dell'abbonamento, con lo stesso account Apple con cui ti sei abbonato.</p>
+      </details>
+      </div>
+      <h2>I tuoi dati</h2>
+      <div class="qa">
+      <details>
+        <summary>Ho cambiato iPhone: come ritrovo i miei dati?</summary>
+        <p>Se usi lo stesso account Apple con il Portachiavi iCloud attivo, all'apertura l'app ti riconosce e ti propone di continuare. Altrimenti tocca «Hai già usato ChoreFox? Recupera i tuoi dati» e inserisci la chiave di recupero: sul vecchio iPhone la trovi in Impostazioni → Chiave di recupero.</p>
+      </details>
+      <details>
+        <summary>Ho perso la chiave di recupero</summary>
+        <p>Se hai ancora il vecchio iPhone, la trovi in Impostazioni → Chiave di recupero. Se invece l'hai persa insieme al telefono, purtroppo non possiamo recuperare l'account: per proteggere la tua privacy l'app non usa email né password. Se però un'altra persona vive nella tua stessa casa, puoi rientrare con il codice invito che ti dà.</p>
+      </details>
+      <details>
+        <summary>Come esco da una casa o la elimino?</summary>
+        <p>In Impostazioni scegli «Esci dalla casa». Se sei l'unico membro, al suo posto trovi «Elimina la casa».</p>
+      </details>
+      <details>
+        <summary>Come cancello tutti i miei dati?</summary>
+        <p>In Impostazioni scegli «Elimina i miei dati». Cosa succede ai dati è spiegato nell'<a href="privacy.html#it">informativa sulla privacy</a>.</p>
+      </details>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    © 2026 Igor Sanna · <a href="./">ChoreFox</a> · <a href="privacy.html">Privacy</a>
+  <footer>
+    <div class="wrap foot ruled">
+      <div>
+        <a class="brand" href="./" data-home><img src="img/icon-72.png" alt="" width="36" height="36">ChoreFox</a>
+        <p class="tagline"><span class="t-en">Chores and groceries, shared fairly. For iPhone.</span><span class="t-it" lang="it">Faccende e spesa, divise in modo equo. Per iPhone.</span></p>
+      </div>
+      <div>
+        <h3><span class="t-en">Help</span><span class="t-it" lang="it">Aiuto</span></h3>
+        <ul>
+          <li><a href="support.html"><span class="t-en">Support</span><span class="t-it" lang="it">Supporto</span></a></li>
+          <li><a href="privacy.html"><span class="t-en">Privacy Policy</span><span class="t-it" lang="it">Privacy</span></a></li>
+          <li><a href="terms.html"><span class="t-en">Terms of Use</span><span class="t-it" lang="it">Termini d'uso</span></a></li>
+          <li><a href="mailto:chorefoxapp@gmail.com">chorefoxapp@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="t-en">Follow ChoreFox</span><span class="t-it" lang="it">Segui ChoreFox</span></h3>
+        <ul>
+          <li><a href="https://www.tiktok.com/@chorefox.homemanager" rel="me noopener">TikTok</a></li>
+          <li><a href="https://www.instagram.com/chorefox.homecleaning/" rel="me noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/share/19KNqabffS/" rel="me noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap legal">
+      <p>© 2026 Igor Sanna</p>
+      <p><span class="t-en">Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</span><span class="t-it" lang="it">Apple, il logo Apple e iPhone sono marchi di Apple Inc., registrati negli Stati Uniti e in altri paesi. App Store è un marchio di servizio di Apple Inc.</span></p>
+    </div>
   </footer>
 </body>
 </html>
