@@ -52,6 +52,7 @@
 <section id="storia" class="story" aria-label="Una giornata a Casa Rossi">
   <div class="stage" id="stage">
     <div class="sky"></div>
+    <div class="sky sky2"></div>
     <div class="stars"></div>
     <div class="sun"></div>
     <div class="moon"></div>
@@ -102,8 +103,6 @@
       <svg viewBox="0 0 1000 720" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop class="z1" offset="0"/><stop class="z2" offset="1"/></linearGradient>
-          <linearGradient id="gbeam" x1="0" y1="0" x2=".35" y2="1"><stop class="z3" offset="0" stop-opacity=".75"/><stop class="z3" offset="1" stop-opacity="0"/></linearGradient>
-          <radialGradient id="glamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3A8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFC978" stop-opacity=".38"/><stop offset="1" stop-color="#FFC978" stop-opacity="0"/></radialGradient>
           <linearGradient id="wk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF4EC"/><stop offset="1" stop-color="#DAE7DA"/></linearGradient>
           <linearGradient id="wb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9F2F0"/><stop offset="1" stop-color="#D6E5E2"/></linearGradient>
           <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0EBF6"/><stop offset="1" stop-color="#E0D8EC"/></linearGradient>
@@ -114,7 +113,6 @@
           <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DEC096"/><stop offset="1" stop-color="#C8A477"/></linearGradient>
           <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E1E5DE"/><stop offset="1" stop-color="#CCD3CA"/></linearGradient>
           <g id="bush"><circle cx="40" cy="700" r="26"/><circle cx="72" cy="690" r="32"/><circle cx="102" cy="706" r="20"/><circle cx="930" cy="702" r="22"/><circle cx="958" cy="688" r="30"/><circle cx="990" cy="704" r="22"/></g>
-          <mask id="mout"><rect width="1000" height="720" fill="#fff"/><g fill="#000"><rect x="104" y="222" width="248" height="206"/><rect x="368" y="222" width="272" height="206"/><rect x="656" y="222" width="240" height="206"/><rect x="104" y="446" width="284" height="244"/><rect x="404" y="446" width="300" height="244"/><rect x="720" y="446" width="176" height="244"/></g></mask>
         </defs>
         <rect x="730" y="64" width="46" height="112" fill="#A65A3A"/><rect x="722" y="56" width="62" height="14" rx="3" fill="#8F4B2F"/>
         <polygon points="30,212 500,32 970,212" fill="#C0663F"/>
@@ -150,27 +148,22 @@
           <rect x="470" y="472" width="140" height="96" rx="10" fill="#FBF8F2"/><rect x="476" y="478" width="128" height="84" rx="6" fill="url(#gsky)"/><path d="M540 478v84M476 520h128" stroke="#FBF8F2" stroke-width="4"/><rect x="464" y="567" width="152" height="6" rx="3" fill="#F2EBDF"/>
           <rect x="792" y="540" width="80" height="126" rx="6" fill="#B8845A"/><rect x="806" y="552" width="52" height="30" rx="4" fill="url(#gsky)"/><rect x="804" y="594" width="56" height="60" rx="4" fill="#A9764D"/><circle cx="861" cy="610" r="4" fill="#F1D39C"/>
         </g>
-        <g class="z4" fill="url(#gbeam)">
-          <polygon points="130,318 190,318 232,406 172,406"/>
-          <polygon points="392,320 464,320 506,406 434,406"/>
-          <polygon points="682,314 734,314 768,406 716,406"/>
-          <polygon points="134,554 218,554 262,666 178,666"/>
-          <polygon points="476,562 604,562 656,666 528,666"/>
-        </g>
         <g id="lamps">
-          <g><line x1="228" y1="222" x2="228" y2="244" stroke="#6B5D4F" stroke-width="2"/><path d="M211 258 219 244h18l8 14z" fill="#F3E2C4"/><circle cx="228" cy="260" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="228" cy="264" r="90" fill="url(#glamp)"/></g>
-          <g><line x1="504" y1="222" x2="504" y2="244" stroke="#6B5D4F" stroke-width="2"/><path d="M487 258 495 244h18l8 14z" fill="#F3E2C4"/><circle cx="504" cy="260" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="504" cy="264" r="100" fill="url(#glamp)"/></g>
-          <g><line x1="790" y1="222" x2="790" y2="244" stroke="#6B5D4F" stroke-width="2"/><path d="M773 258 781 244h18l8 14z" fill="#F3E2C4"/><circle cx="790" cy="260" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="790" cy="264" r="90" fill="url(#glamp)"/></g>
-          <g><line x1="288" y1="446" x2="288" y2="470" stroke="#6B5D4F" stroke-width="2"/><path d="M271 484 279 470h18l8 14z" fill="#F3E2C4"/><circle cx="288" cy="486" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="288" cy="490" r="100" fill="url(#glamp)"/></g>
-          <g><line x1="664" y1="446" x2="664" y2="470" stroke="#6B5D4F" stroke-width="2"/><path d="M647 484 655 470h18l8 14z" fill="#F3E2C4"/><circle cx="664" cy="486" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="664" cy="490" r="110" fill="url(#glamp)"/></g>
-          <g><line x1="808" y1="446" x2="808" y2="470" stroke="#6B5D4F" stroke-width="2"/><path d="M791 484 799 470h18l8 14z" fill="#F3E2C4"/><circle cx="808" cy="486" r="4.5" fill="#FFF1CF"/><circle class="z5" cx="808" cy="490" r="80" fill="url(#glamp)"/></g>
+          <g><line x1="228" y1="222" x2="228" y2="244" stroke="#6B5D4F" stroke-width="2"/><path d="M211 258 219 244h18l8 14z" fill="#F3E2C4"/><circle cx="228" cy="260" r="4.5" fill="#FFF1CF"/></g>
+          <g><line x1="504" y1="222" x2="504" y2="244" stroke="#6B5D4F" stroke-width="2"/><path d="M487 258 495 244h18l8 14z" fill="#F3E2C4"/><circle cx="504" cy="260" r="4.5" fill="#FFF1CF"/></g>
+          <g><line x1="790" y1="222" x2="790" y2="244" stroke="#6B5D4F" stroke-width="2"/><path d="M773 258 781 244h18l8 14z" fill="#F3E2C4"/><circle cx="790" cy="260" r="4.5" fill="#FFF1CF"/></g>
+          <g><line x1="288" y1="446" x2="288" y2="470" stroke="#6B5D4F" stroke-width="2"/><path d="M271 484 279 470h18l8 14z" fill="#F3E2C4"/><circle cx="288" cy="486" r="4.5" fill="#FFF1CF"/></g>
+          <g><line x1="664" y1="446" x2="664" y2="470" stroke="#6B5D4F" stroke-width="2"/><path d="M647 484 655 470h18l8 14z" fill="#F3E2C4"/><circle cx="664" cy="486" r="4.5" fill="#FFF1CF"/></g>
+          <g><line x1="808" y1="446" x2="808" y2="470" stroke="#6B5D4F" stroke-width="2"/><path d="M791 484 799 470h18l8 14z" fill="#F3E2C4"/><circle cx="808" cy="486" r="4.5" fill="#FFF1CF"/></g>
         </g>
         <rect x="80" y="700" width="840" height="20" rx="2" fill="#CDB698"/>
         <use href="#bush" fill="#6F8A4B"/>
         <g fill="#93AE6C"><circle cx="64" cy="676" r="12"/><circle cx="34" cy="690" r="9"/><circle cx="950" cy="674" r="11"/><circle cx="924" cy="694" r="8"/></g>
-        <g class="z6" fill="#151430" mask="url(#mout)"><polygon points="30,212 500,32 970,212"/><rect x="730" y="56" width="54" height="120"/><rect x="88" y="206" width="824" height="494"/><rect x="80" y="700" width="840" height="20"/><rect x="912" y="428" width="84" height="15"/><use href="#bush"/></g>
-        <g class="z7" fill="#FFB45E"><rect x="104" y="222" width="248" height="206"/><rect x="368" y="222" width="272" height="206"/><rect x="656" y="222" width="240" height="206"/><rect x="104" y="446" width="284" height="244"/><rect x="404" y="446" width="300" height="244"/><rect x="720" y="446" width="176" height="244"/></g>
       </svg>
+      <!-- light that changes with the hour: own layers, so only their opacity moves -->
+      <svg class="lit beams" viewBox="0 0 1000 720" aria-hidden="true" focusable="false"><defs><linearGradient id="gbeam2" x1="0" y1="0" x2=".35" y2="1"><stop class="z3" offset="0" stop-opacity=".75"/><stop class="z3" offset="1" stop-opacity="0"/></linearGradient></defs><g fill="url(#gbeam2)"><polygon points="130,318 190,318 232,406 172,406"/><polygon points="392,320 464,320 506,406 434,406"/><polygon points="682,314 734,314 768,406 716,406"/><polygon points="134,554 218,554 262,666 178,666"/><polygon points="476,562 604,562 656,666 528,666"/></g></svg>
+      <svg class="lit lamps" viewBox="0 0 1000 720" aria-hidden="true" focusable="false"><defs><radialGradient id="glamp2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE3A8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFC978" stop-opacity=".38"/><stop offset="1" stop-color="#FFC978" stop-opacity="0"/></radialGradient></defs><circle cx="228" cy="264" r="90" fill="url(#glamp2)"/><circle cx="504" cy="264" r="100" fill="url(#glamp2)"/><circle cx="790" cy="264" r="90" fill="url(#glamp2)"/><circle cx="288" cy="490" r="100" fill="url(#glamp2)"/><circle cx="664" cy="490" r="110" fill="url(#glamp2)"/><circle cx="808" cy="490" r="80" fill="url(#glamp2)"/><g fill="#FFB45E" opacity=".11"><rect x="104" y="222" width="248" height="206"/><rect x="368" y="222" width="272" height="206"/><rect x="656" y="222" width="240" height="206"/><rect x="104" y="446" width="284" height="244"/><rect x="404" y="446" width="300" height="244"/><rect x="720" y="446" width="176" height="244"/></g></svg>
+      <svg class="lit night" viewBox="0 0 1000 720" aria-hidden="true" focusable="false"><defs><mask id="mout2"><rect width="1000" height="720" fill="#fff"/><g fill="#000"><rect x="104" y="222" width="248" height="206"/><rect x="368" y="222" width="272" height="206"/><rect x="656" y="222" width="240" height="206"/><rect x="104" y="446" width="284" height="244"/><rect x="404" y="446" width="300" height="244"/><rect x="720" y="446" width="176" height="244"/></g></mask></defs><g fill="#151430" opacity=".62" mask="url(#mout2)"><polygon points="30,212 500,32 970,212"/><rect x="730" y="56" width="54" height="120"/><rect x="88" y="206" width="824" height="494"/><rect x="80" y="700" width="840" height="20"/><rect x="912" y="428" width="84" height="15"/><circle cx="40" cy="700" r="26"/><circle cx="72" cy="690" r="32"/><circle cx="102" cy="706" r="20"/><circle cx="930" cy="702" r="22"/><circle cx="958" cy="688" r="30"/><circle cx="990" cy="704" r="22"/></g></svg>
 
       <img class="obj z8" src="../img/casa/room/bathroom.webp" alt="">
       <img class="obj z9" src="../img/casa/room/bedroom.webp" alt="">

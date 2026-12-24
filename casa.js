@@ -25,7 +25,6 @@ const TEXTS = {
 };
 const TX = TEXTS[document.documentElement.lang === 'it' ? 'it' : 'en'];
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
-const root = document.documentElement;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -36,7 +35,7 @@ const mixc = (a, b, t) => { const A = hex(a), B = hex(b); return 'rgb(' + A.map(
 const KEYS = [
   {skyT:'#F6D0AE', skyB:'#F5EEE4', gnd:'#D6DDB7', gnd2:'#C5CFA2', sunc:'#FFE0B4', beamc:'#FFF2D4', sx:43, sy:31, sun:1, moon:0, night:0, lamp:.05, beam:.9, cz:1, ox:50, fx:.5},
   {skyT:'#F9DDBE', skyB:'#F4F0E8', gnd:'#D6DEB9', gnd2:'#C3CFA2', sunc:'#FFE7BF', beamc:'#FFF4DA', sx:48, sy:22, sun:1, moon:0, night:0, lamp:0, beam:1, cz:1.1, ox:22, fx:.24},
-  {skyT:'#CFE3E1', skyB:'#F3F1EA', gnd:'#CFDBB0', gnd2:'#BDCB98', sunc:'#FFF1C9', beamc:'#FFFBEA', sx:60, sy:11, sun:1, moon:0, night:0, lamp:0, beam:.75, cz:1, ox:50, fx:.5},
+  {skyT:'#CFE3E1', skyB:'#F3F1EA', gnd:'#CFDBB0', gnd2:'#BDCB98', sunc:'#FFF1C9', beamc:'#FFFBEA', sx:60, sy:19, sun:1, moon:0, night:0, lamp:0, beam:.75, cz:1, ox:50, fx:.5},
   {skyT:'#F1A46D', skyB:'#F7D9B6', gnd:'#D5CB9E', gnd2:'#C2B585', sunc:'#FFB979', beamc:'#FFD39C', sx:69, sy:47, sun:1, moon:0, night:.12, lamp:.35, beam:1, cz:1.08, ox:84, fx:.86},
   {skyT:'#2C2B4C', skyB:'#5E4A69', gnd:'#565B4B', gnd2:'#454A3C', sunc:'#FFB979', beamc:'#FFD39C', sx:96, sy:80, sun:0, moon:1, night:.82, lamp:1, beam:0, cz:1, ox:50, fx:.5},
   {skyT:'#1B1C31', skyB:'#3B2F4B', gnd:'#43483B', gnd2:'#363A30', sunc:'#FFB979', beamc:'#FFD39C', sx:96, sy:80, sun:0, moon:1, night:1, lamp:1, beam:0, cz:1.12, ox:56, fx:.56}
@@ -44,10 +43,27 @@ const KEYS = [
 const chapters = $$('.step');
 const panels = $$('.w');
 let P = 0, active = -1, mode = 'wide';
+let mids = [0], storyEnd = 0, houseW = 0, pair = -1, mx = 0, my = 0, lastScroll = 0, cam = {cz: 1, ox: 50, tx: 0};
+
+// Layout is read only here (on resize and when fonts or images arrive),
+// never while scrolling, so the browser never has to stop and measure.
+function measure() {
+  mids = chapters.map(el => { const r = el.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
+  storyEnd = $('#storia').getBoundingClientRect().bottom + scrollY;
+  houseW = house.offsetWidth;
+}
+
+// A style is written only when it changes, and only on the few elements
+// that use it: changing a variable on the page would restyle everything.
+const put = (el, k, v) => {
+  const c = el._v || (el._v = {});
+  if (c[k] === v) return;
+  c[k] = v;
+  if (k[0] === '-') el.style.setProperty(k, v); else el.style[k] = v;
+};
 
 function progress() {
   const c = scrollY + innerHeight / 2;
-  const mids = chapters.map(el => { const r = el.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
   if (c <= mids[0]) return 0;
   for (let i = 0; i < mids.length - 1; i++) {
     if (c < mids[i + 1]) return i + (c - mids[i]) / (mids[i + 1] - mids[i]);
@@ -60,28 +76,48 @@ function paint() {
   const now = Math.round(P);
   if (now !== active) enter(now);
   const i = Math.min(4, Math.floor(P)), f = smooth((P - i - .3) / .4), a = KEYS[i], b = KEYS[i + 1] || a;
-  const n = lerp(a.night, b.night, f);
-  const set = (k, v) => root.style.setProperty(k, v);
-  set('--skyT', mixc(a.skyT, b.skyT, f)); set('--skyB', mixc(a.skyB, b.skyB, f));
-  set('--gnd', mixc(a.gnd, b.gnd, f)); set('--gnd2', mixc(a.gnd2, b.gnd2, f));
-  set('--sunc', mixc(a.sunc, b.sunc, f)); set('--beamc', mixc(a.beamc, b.beamc, f));
-  set('--sunx', lerp(a.sx, b.sx, f).toFixed(2)); set('--suny', lerp(a.sy, b.sy, f).toFixed(2));
-  set('--sunop', lerp(a.sun, b.sun, f).toFixed(3)); set('--moonop', lerp(a.moon, b.moon, f).toFixed(3));
-  set('--night', n.toFixed(3)); set('--lamp', lerp(a.lamp, b.lamp, f).toFixed(3)); set('--beam', lerp(a.beam, b.beam, f).toFixed(3));
-  const inkT = smooth((n - .35) / .3);
-  set('--ink', mixc('#1D1D1B', '#F5F0E7', inkT)); set('--ink2', mixc('#57534C', '#D9D2E2', inkT));
+  // Two skies, this hour's and the next one: only the second one fades in.
+  if (i !== pair) {
+    pair = i;
+    put(sky, '--sa1', a.skyT); put(sky, '--sa2', a.skyB);
+    put(sky2, '--sb1', b.skyT); put(sky2, '--sb2', b.skyB);
+  }
+  put(sky2, 'opacity', f.toFixed(3));
+  const n = lerp(a.night, b.night, f), night = n.toFixed(3);
+  for (const el of nightUsers) put(el, '--night', night);
+  // The light of the house is in its own layers: only their opacity moves.
+  put(litNight, 'opacity', night);
+  put(litLamps, 'opacity', lerp(a.lamp, b.lamp, f).toFixed(3));
+  put(litBeams, 'opacity', lerp(a.beam, b.beam, f).toFixed(3));
+  put(litBeams, '--beamc', mixc(a.beamc, b.beamc, f));
+  put(ground, '--gnd', mixc(a.gnd, b.gnd, f)); put(ground, '--gnd2', mixc(a.gnd2, b.gnd2, f));
+  put(sun, '--sunc', mixc(a.sunc, b.sunc, f));
+  put(sun, '--sunx', lerp(a.sx, b.sx, f).toFixed(2)); put(sun, '--suny', lerp(a.sy, b.sy, f).toFixed(2));
+  put(sun, '--sunop', lerp(a.sun, b.sun, f).toFixed(3)); put(moon, '--moonop', lerp(a.moon, b.moon, f).toFixed(3));
+  const inkT = smooth((n - .35) / .3), ink = mixc('#1D1D1B', '#F5F0E7', inkT), ink2 = mixc('#57534C', '#D9D2E2', inkT);
+  const skyB = mixc(a.skyB, b.skyB, f);
+  for (const el of [words, topBar]) { put(el, '--ink', ink); put(el, '--ink2', ink2); put(el, '--skyB', skyB); }
+  put(topBar, '--skyT', mixc(a.skyT, b.skyT, f));
   let cz = lerp(a.cz, b.cz, f), ox = lerp(a.ox, b.ox, f);
   const fx = lerp(a.fx, b.fx, f), duo = stage.classList.contains('duo');
   if (mode !== 'wide') cz = 1;
   if (duo && mode === 'wide') { cz = .6; ox = 0; }
-  set('--cz', cz.toFixed(4));
-  set('--ox', ox.toFixed(2) + '%');
-  set('--tx', mode === 'narrow' && !duo ? ((.3 - fx) * house.offsetWidth * .9).toFixed(1) + 'px' : '0px');
-  $('.top').classList.toggle('solid', $('#storia').getBoundingClientRect().bottom < 68);
+  cam = {cz, ox, tx: mode === 'narrow' && !duo ? (.3 - fx) * houseW * .9 : 0};
+  placeHouse();
+  topBar.classList.toggle('solid', storyEnd - scrollY < 68);
+}
+
+// The camera on the house (zoom, pan) and the slight follow of the mouse.
+function placeHouse() {
+  put(house, 'transformOrigin', cam.ox.toFixed(2) + '% 100%');
+  put(house, 'transform', 'translate(' + (cam.tx - mx * 6).toFixed(1) + 'px,' + (-my * 3).toFixed(1) + 'px) scale(' + cam.cz.toFixed(4) + ')');
 }
 
 /* ---------- layout: three zones that never overlap ---------- */
-const stage = $('#stage'), house = $('#house');
+const stage = $('#stage'), house = $('#house'), words = $('#words'), topBar = $('.top'), phone = $('#phone');
+const sky = $('.sky'), sky2 = $('.sky2'), sun = $('.sun'), moon = $('.moon'), ground = $('.ground');
+const litBeams = $('.lit.beams'), litLamps = $('.lit.lamps'), litNight = $('.lit.night');
+const nightUsers = [$('.stars'), ground, $('.pshadow'), ...$$('.cloud')];
 function fit() {
   const W = stage.clientWidth, H = stage.clientHeight, gh = Math.min(110, Math.max(56, H * .11));
   mode = W >= 1100 ? 'wide' : W >= 700 ? 'mid' : 'narrow';
@@ -96,7 +132,7 @@ function fit() {
   } else {
     const narrow = mode === 'narrow';
     wl = narrow ? 20 : W * .06; wt = narrow ? 72 : 78; ww = narrow ? W - 40 : Math.min(W * .88, 700);
-    root.style.setProperty('--ww', ww.toFixed(1) + 'px'); root.style.setProperty('--wh', '600px');
+    stage.style.setProperty('--ww', ww.toFixed(1) + 'px'); stage.style.setProperty('--wh', '600px');
     let need = 0;
     panels.forEach(w => { const r = w.getBoundingClientRect(), b = w.lastElementChild.getBoundingClientRect(); need = Math.max(need, b.bottom - r.top - 14); });
     wh = Math.min(Math.max(need + 18, 180), H * .5);
@@ -111,7 +147,7 @@ function fit() {
     p2l = narrow ? 14 : left + (right - left - ps * 414 * k2) / 2;
     p2t = H - ps * 868 * k2 - gh * .3;
   }
-  const px = v => v.toFixed(1) + 'px', set = (k, v) => root.style.setProperty(k, v);
+  const px = v => v.toFixed(1) + 'px', set = (k, v) => stage.style.setProperty(k, v);
   set('--ps', ps.toFixed(4)); set('--k2', k2);
   set('--wl', px(wl)); set('--wt', px(wt)); set('--ww', px(ww)); set('--wh', px(wh));
   set('--hl', px(hl)); set('--hw', px(hw)); set('--pr', px(pr)); set('--ptop', px(ptop));
@@ -278,6 +314,7 @@ let demo = null;
 const screens = $$('#glass > .s');
 function enter(n) {
   active = n;
+  put(house, '--wT', KEYS[n].skyT); put(house, '--wB', KEYS[n].skyB);
   panels.forEach((w, k) => w.classList.toggle('on', k === n));
   stage.classList.toggle('duo', n === 3 && state.shop);
   screens.forEach((s, k) => { s.classList.toggle('on', k === n); s.classList.toggle('past', k < n); });
@@ -448,8 +485,13 @@ function drawTea(T, now) {
   const t = RM.matches ? STILL[mood] : (now - T.t0) / 1000 + (mood === 'celebrate' ? 0 : 1);
   mood === 'relax' ? beach(c, t) : standing(c, t, mood);
 }
+let lastTea = 0;
 function loop(now) {
-  TEAS.forEach(T => { if (T.seen || RM.matches) drawTea(T, now); });
+  // While the page scrolls, Tea moves at 30 frames a second: the scroll comes first.
+  if (now - lastScroll > 200 || now - lastTea > 30) {
+    lastTea = now;
+    TEAS.forEach(T => { if (T.seen || RM.matches) drawTea(T, now); });
+  }
   if (!RM.matches) requestAnimationFrame(loop);
 }
 
@@ -468,15 +510,19 @@ $$('.try').forEach(b => b.addEventListener('click', () => {
   else { tapOn($({task: '#taskBtn', fair: '#fairBtn', shop: '#goBtn', room: '.room[data-room="bath"]'}[a])); go(); }
 }));
 if (!RM.matches && matchMedia('(pointer:fine)').matches) {
-  let mq = false, mx = 0, my = 0;
-  addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; if (!mq) { mq = true; requestAnimationFrame(() => { root.style.setProperty('--mx', mx.toFixed(3)); root.style.setProperty('--my', my.toFixed(3)); mq = false; }); } }, {passive: true});
+  let mq = false;
+  addEventListener('pointermove', e => {
+    mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
+    if (!mq) { mq = true; requestAnimationFrame(() => { put(phone, 'translate', (mx * 10).toFixed(1) + 'px ' + (my * 6).toFixed(1) + 'px'); placeHouse(); mq = false; }); }
+  }, {passive: true});
 }
 let ticking = false;
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { paint(); ticking = false; }); } }, {passive: true});
-const ro = new ResizeObserver(() => { fit(); paint(); TEAS.forEach(sizeTea); if (RM.matches) TEAS.forEach(T => drawTea(T, performance.now())); });
+addEventListener('scroll', () => { lastScroll = performance.now(); if (!ticking) { ticking = true; requestAnimationFrame(() => { paint(); ticking = false; }); } }, {passive: true});
+const ro = new ResizeObserver(() => { fit(); measure(); paint(); TEAS.forEach(sizeTea); if (RM.matches) TEAS.forEach(T => drawTea(T, performance.now())); });
 ro.observe(stage);
-fit(); paint();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); paint(); });
+fit(); measure(); paint();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); measure(); paint(); });
+addEventListener('load', () => { measure(); paint(); });
 setTimeout(() => $('#note').classList.add('in'), RM.matches ? 0 : 900);
 Promise.all(Object.values(IM).map(i => i.decode ? i.decode().catch(() => {}) : null)).then(() => { if (RM.matches) TEAS.forEach(T => drawTea(T, 0)); });
 if (RM.matches) TEAS.forEach(T => drawTea(T, 0)); else requestAnimationFrame(loop);
