@@ -14,7 +14,7 @@ Online su https://chorefox.github.io (repository pubblico `chorefox/chorefox.git
 - `casa.css` e `casa.js`: grafica e movimenti della home (casa, cielo, iPhone, Tea disegnata con gli stessi pezzi e gli stessi movimenti dell'app).
 - `style.css`: grafica e colori delle altre pagine, gli stessi dell'app, in chiaro e in scuro.
 - `lang.js`: la lingua. `site.js`: il lettore del video demo, oggi non usato da nessuna pagina.
-- `img/`: icona, badge, immagini di anteprima per i social (`og-en.jpg`, `og-it.jpg`); in `img/casa/` i disegni dell'app usati nella home (stanze, oggetti, reparti e i pezzi di Tea). Le schermate e i disegni della vecchia home (`screen-*.webp`, `demo-poster.webp`, `tea-gift.webp`, `tea-relax.webp`, `tea-shopping.webp`, `tea-trophy.webp`) sono ancora qui, ma nessuna pagina li usa più.
+- `img/`: icona, badge, immagini di anteprima per i social (`og-en.jpg`, `og-it.jpg`); in `img/casa/` i disegni dell'app usati nella home (la casa con le sue luci, le stanze, gli oggetti, i reparti e i pezzi di Tea). Le schermate e i disegni della vecchia home (`screen-*.webp`, `demo-poster.webp`, `tea-gift.webp`, `tea-relax.webp`, `tea-shopping.webp`, `tea-trophy.webp`) sono ancora qui, ma nessuna pagina li usa più.
 - `video/chorefox-demo.mp4`: il video demo da 45 secondi; dalla nuova home non è più collegato.
 - `sitemap.xml` e `robots.txt`: per i motori di ricerca.
 

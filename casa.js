@@ -33,37 +33,61 @@ const mixc = (a, b, t) => { const A = hex(a), B = hex(b); return 'rgb(' + A.map(
 
 /* ---------- the day: one key per chapter ---------- */
 const KEYS = [
-  {skyT:'#F6D0AE', skyB:'#F5EEE4', gnd:'#D6DDB7', gnd2:'#C5CFA2', sunc:'#FFE0B4', beamc:'#FFF2D4', sx:43, sy:31, sun:1, moon:0, night:0, lamp:.05, beam:.9, cz:1, ox:50, fx:.5},
-  {skyT:'#F9DDBE', skyB:'#F4F0E8', gnd:'#D6DEB9', gnd2:'#C3CFA2', sunc:'#FFE7BF', beamc:'#FFF4DA', sx:48, sy:22, sun:1, moon:0, night:0, lamp:0, beam:1, cz:1.1, ox:22, fx:.24},
-  {skyT:'#CFE3E1', skyB:'#F3F1EA', gnd:'#CFDBB0', gnd2:'#BDCB98', sunc:'#FFF1C9', beamc:'#FFFBEA', sx:60, sy:19, sun:1, moon:0, night:0, lamp:0, beam:.75, cz:1, ox:50, fx:.5},
-  {skyT:'#F1A46D', skyB:'#F7D9B6', gnd:'#D5CB9E', gnd2:'#C2B585', sunc:'#FFB979', beamc:'#FFD39C', sx:69, sy:47, sun:1, moon:0, night:.12, lamp:.35, beam:1, cz:1.08, ox:84, fx:.86},
-  {skyT:'#2C2B4C', skyB:'#5E4A69', gnd:'#565B4B', gnd2:'#454A3C', sunc:'#FFB979', beamc:'#FFD39C', sx:96, sy:80, sun:0, moon:1, night:.82, lamp:1, beam:0, cz:1, ox:50, fx:.5},
-  {skyT:'#1B1C31', skyB:'#3B2F4B', gnd:'#43483B', gnd2:'#363A30', sunc:'#FFB979', beamc:'#FFD39C', sx:96, sy:80, sun:0, moon:1, night:1, lamp:1, beam:0, cz:1.12, ox:56, fx:.56}
+  {skyT:'#F6D0AE', skyB:'#F5EEE4', gnd:'#D6DDB7', gnd2:'#C5CFA2', sx:43, sy:31, sun:1, dusk:0, moon:0, night:0, lamp:.05, beam:.9, cz:1, ox:50, fx:.5},
+  {skyT:'#F9DDBE', skyB:'#F4F0E8', gnd:'#D6DEB9', gnd2:'#C3CFA2', sx:48, sy:22, sun:1, dusk:0, moon:0, night:0, lamp:0, beam:1, cz:1.1, ox:22, fx:.24},
+  {skyT:'#CFE3E1', skyB:'#F3F1EA', gnd:'#CFDBB0', gnd2:'#BDCB98', sx:60, sy:19, sun:1, dusk:0, moon:0, night:0, lamp:0, beam:.75, cz:1, ox:50, fx:.5},
+  {skyT:'#F1A46D', skyB:'#F7D9B6', gnd:'#D5CB9E', gnd2:'#C2B585', sx:69, sy:47, sun:1, dusk:1, moon:0, night:.12, lamp:.35, beam:1, cz:1.08, ox:84, fx:.86},
+  {skyT:'#2C2B4C', skyB:'#5E4A69', gnd:'#565B4B', gnd2:'#454A3C', sx:96, sy:80, sun:0, dusk:1, moon:1, night:.82, lamp:1, beam:0, cz:1, ox:50, fx:.5},
+  {skyT:'#1B1C31', skyB:'#3B2F4B', gnd:'#43483B', gnd2:'#363A30', sx:96, sy:80, sun:0, dusk:1, moon:1, night:1, lamp:1, beam:0, cz:1.12, ox:56, fx:.56}
 ];
 const chapters = $$('.step');
 const panels = $$('.w');
 let P = 0, active = -1, mode = 'wide';
-let mids = [0], storyEnd = 0, houseW = 0, pair = -1, mx = 0, my = 0, lastScroll = 0, cam = {cz: 1, ox: 50, tx: 0};
+let mids = [0], storyEnd = 0, half = 0, vw = 1, vh = 1, houseW = 0, houseH = 0, lastScroll = 0, seenY = 0;
 
 // Layout is read only here (on resize and when fonts or images arrive),
 // never while scrolling, so the browser never has to stop and measure.
 function measure() {
+  half = innerHeight / 2; vw = stage.clientWidth; vh = stage.clientHeight;
   mids = chapters.map(el => { const r = el.getBoundingClientRect(); return r.top + scrollY + r.height / 2; });
   storyEnd = $('#storia').getBoundingClientRect().bottom + scrollY;
-  houseW = house.offsetWidth;
+  houseW = house.offsetWidth; houseH = house.offsetHeight;
+  for (const k in toks) placeTok(k);
 }
 
-// A style is written only when it changes, and only on the few elements
-// that use it: changing a variable on the page would restyle everything.
+// A style is written only when it changes.
 const put = (el, k, v) => {
   const c = el._v || (el._v = {});
-  if (c[k] === v) return;
-  c[k] = v;
-  if (k[0] === '-') el.style.setProperty(k, v); else el.style[k] = v;
+  if (c[k] !== v) { c[k] = v; el.style[k] = v; }
 };
 
+/* The rule that keeps the scroll smooth: while the page moves, only opacity
+   and transform change, on layers that are already painted. No colours, no
+   gradients, no sizes, no CSS variables. Skies and grounds are one tiny
+   picture per chapter, stretched by the graphics chip. */
+function gradients(box, stops) {
+  return stops.map((g, i) => {
+    const c = document.createElement('canvas'); c.width = 2; c.height = 128;
+    const x = c.getContext('2d'), l = x.createLinearGradient(0, 0, 0, 128);
+    g.forEach(([at, col]) => l.addColorStop(at, col));
+    x.fillStyle = l; x.fillRect(0, 0, 2, 128);
+    c.style.opacity = i ? 0 : 1;
+    box.append(c);
+    return c;
+  });
+}
+// Layer i is full, i + 1 fades in over it, the others are not drawn at all.
+function blend(layers, i, f) {
+  layers.forEach((c, k) => fade(c, k === i ? 1 : k === i + 1 ? f : 0));
+}
+// Something you can't see is not drawn at all.
+function fade(el, o) {
+  put(el, 'visibility', o > .001 ? 'visible' : 'hidden');
+  put(el, 'opacity', o.toFixed(3));
+}
+
 function progress() {
-  const c = scrollY + innerHeight / 2;
+  const c = seenY + half;
   if (c <= mids[0]) return 0;
   for (let i = 0; i < mids.length - 1; i++) {
     if (c < mids[i + 1]) return i + (c - mids[i]) / (mids[i + 1] - mids[i]);
@@ -71,53 +95,68 @@ function progress() {
   return mids.length - 1;
 }
 
-function paint() {
-  P = progress();
-  const now = Math.round(P);
-  if (now !== active) enter(now);
-  const i = Math.min(4, Math.floor(P)), f = smooth((P - i - .3) / .4), a = KEYS[i], b = KEYS[i + 1] || a;
-  // Two skies, this hour's and the next one: only the second one fades in.
-  if (i !== pair) {
-    pair = i;
-    put(sky, '--sa1', a.skyT); put(sky, '--sa2', a.skyB);
-    put(sky2, '--sb1', b.skyT); put(sky2, '--sb2', b.skyB);
+// Everything that moves is moved here, in one place, a little at every frame:
+// no CSS transition ever runs while the page scrolls. `tau` is how many
+// milliseconds it takes to cover about two thirds of the way.
+const moves = [];
+function follower(tau, value, apply) {
+  const m = {tau, v: value, to: value, apply};
+  moves.push(m);
+  return m;
+}
+function step(dt) {
+  for (const m of moves) {
+    const d = m.to - m.v;
+    if (!d) continue;
+    m.v = RM.matches || Math.abs(d) < .0006 ? m.to : m.v + d * (1 - Math.exp(-dt / m.tau));
+    m.apply(m.v);
   }
-  put(sky2, 'opacity', f.toFixed(3));
-  const n = lerp(a.night, b.night, f), night = n.toFixed(3);
-  for (const el of nightUsers) put(el, '--night', night);
-  // The light of the house is in its own layers: only their opacity moves.
-  put(litNight, 'opacity', night);
-  put(litLamps, 'opacity', lerp(a.lamp, b.lamp, f).toFixed(3));
-  put(litBeams, 'opacity', lerp(a.beam, b.beam, f).toFixed(3));
-  put(litBeams, '--beamc', mixc(a.beamc, b.beamc, f));
-  put(ground, '--gnd', mixc(a.gnd, b.gnd, f)); put(ground, '--gnd2', mixc(a.gnd2, b.gnd2, f));
-  put(sun, '--sunc', mixc(a.sunc, b.sunc, f));
-  put(sun, '--sunx', lerp(a.sx, b.sx, f).toFixed(2)); put(sun, '--suny', lerp(a.sy, b.sy, f).toFixed(2));
-  put(sun, '--sunop', lerp(a.sun, b.sun, f).toFixed(3)); put(moon, '--moonop', lerp(a.moon, b.moon, f).toFixed(3));
-  const inkT = smooth((n - .35) / .3), ink = mixc('#1D1D1B', '#F5F0E7', inkT), ink2 = mixc('#57534C', '#D9D2E2', inkT);
-  const skyB = mixc(a.skyB, b.skyB, f);
-  for (const el of [words, topBar]) { put(el, '--ink', ink); put(el, '--ink2', ink2); put(el, '--skyB', skyB); }
-  put(topBar, '--skyT', mixc(a.skyT, b.skyT, f));
-  let cz = lerp(a.cz, b.cz, f), ox = lerp(a.ox, b.ox, f);
-  const fx = lerp(a.fx, b.fx, f), duo = stage.classList.contains('duo');
-  if (mode !== 'wide') cz = 1;
-  if (duo && mode === 'wide') { cz = .6; ox = 0; }
-  cam = {cz, ox, tx: mode === 'narrow' && !duo ? (.3 - fx) * houseW * .9 : 0};
-  placeHouse();
-  topBar.classList.toggle('solid', storyEnd - scrollY < 68);
+}
+let dirty = true;
+const redraw = () => { dirty = true; };
+const at = {
+  p: follower(70, 0, redraw),      // where we are in the day
+  duo: follower(170, 0, redraw),   // Jack's phone beside Emma's
+  mx: follower(130, 0, redraw), my: follower(130, 0, redraw)
+};
+function follow(dt) {
+  const p = progress();
+  at.p.to = p;
+  if (Math.abs(p - at.p.v) > 1.6) { at.p.v = p; dirty = true; }
+  step(dt);
+  moveWords(dt);
 }
 
-// The camera on the house (zoom, pan) and the slight follow of the mouse.
-function placeHouse() {
-  put(house, 'transformOrigin', cam.ox.toFixed(2) + '% 100%');
-  put(house, 'transform', 'translate(' + (cam.tx - mx * 6).toFixed(1) + 'px,' + (-my * 3).toFixed(1) + 'px) scale(' + cam.cz.toFixed(4) + ')');
+function paint() {
+  dirty = false;
+  P = at.p.v;
+  const now = Math.round(P);
+  if (now !== active) enter(now);
+  const i = Math.min(4, Math.floor(P)), f = smooth((P - i - .3) / .4), a = KEYS[i], b = KEYS[i + 1];
+  const mix = k => lerp(a[k], b[k], f), n = mix('night');
+  blend(skies, i, f); blend(headSkies, i, f); blend(grounds, i, f);
+  // The big ones are always kept ready, even at zero: nothing to prepare at dusk.
+  put(stars, 'opacity', n.toFixed(3)); put(litNight, 'opacity', n.toFixed(3));
+  put(litLamps, 'opacity', mix('lamp').toFixed(3)); put(litBeams, 'opacity', mix('beam').toFixed(3));
+  for (const c of clouds) fade(c, (1 - n) * .7);
+  put(pshadow, 'opacity', (1 - n * .6).toFixed(3));
+  put(sun, 'transform', 'translate3d(' + (mix('sx') * vw / 100).toFixed(1) + 'px,' + (mix('sy') * vh / 100).toFixed(1) + 'px,0)');
+  fade(sun, mix('sun')); fade(sunset, mix('dusk') * mix('sun')); fade(moon, mix('moon'));
+  // The camera on the house: zoom and pan in one transform.
+  const wide = mode === 'wide', cz = wide ? lerp(mix('cz'), .6, at.duo.v) : 1, ox = lerp(mix('ox'), 0, at.duo.v) / 100;
+  const tx = mode === 'narrow' ? (.3 - mix('fx')) * houseW * .9 : 0;
+  put(house, 'transform', 'translate3d(' + (tx - at.mx.v * 6 + ox * houseW * (1 - cz)).toFixed(2) + 'px,' + (houseH * (1 - cz) - at.my.v * 3).toFixed(2) + 'px,0) scale(' + cz.toFixed(4) + ')');
+  put(house, 'opacity', wide ? '1' : lerp(1, .14, at.duo.v).toFixed(3));
+  put(phone, 'transform', 'translate3d(' + (at.mx.v * 10).toFixed(2) + 'px,' + (at.my.v * 6).toFixed(2) + 'px,0)');
 }
 
 /* ---------- layout: three zones that never overlap ---------- */
 const stage = $('#stage'), house = $('#house'), words = $('#words'), topBar = $('.top'), phone = $('#phone');
-const sky = $('.sky'), sky2 = $('.sky2'), sun = $('.sun'), moon = $('.moon'), ground = $('.ground');
-const litBeams = $('.lit.beams'), litLamps = $('.lit.lamps'), litNight = $('.lit.night');
-const nightUsers = [$('.stars'), ground, $('.pshadow'), ...$$('.cloud')];
+const sun = $('.sun'), sunset = $('.sun i'), moon = $('.moon'), stars = $('.stars'), clouds = $$('.cloud'), pshadow = $('.pshadow');
+const litBeams = $('.hl.beams'), litLamps = $('.hl.lamps'), litNight = $('.hl.night');
+const SKY = KEYS.map(k => [[0, k.skyT], [.78, k.skyB], [1, k.skyB]]);
+const skies = gradients($('.sky'), SKY), headSkies = gradients($('.hsky'), SKY);
+const grounds = gradients($('.ground'), KEYS.map(k => [[0, mixc(k.gnd, '#0F1424', k.night * .55)], [1, mixc(k.gnd2, '#0F1424', k.night * .55)]]));
 function fit() {
   const W = stage.clientWidth, H = stage.clientHeight, gh = Math.min(110, Math.max(56, H * .11));
   mode = W >= 1100 ? 'wide' : W >= 700 ? 'mid' : 'narrow';
@@ -154,6 +193,42 @@ function fit() {
   set('--p2l', px(p2l)); set('--p2t', px(p2t));
 }
 
+/* ---------- words, screens and labels ---------- */
+// The words: the old ones go away first, then the new ones come in.
+const wordV = panels.map((w, k) => k ? 0 : 1);
+panels.forEach((w, k) => { w.style.opacity = wordV[k]; w.style.visibility = k ? 'hidden' : 'visible'; });
+function moveWords(dt) {
+  let busy = false;
+  wordV.forEach((v, k) => { if (k !== active && v > 0) busy = busy || v > .06; });
+  wordV.forEach((v, k) => {
+    const to = k === active && !busy ? 1 : k === active ? v : 0;
+    if (v === to) return;
+    let n = v + (to - v) * (1 - Math.exp(-dt / (to ? 120 : 45)));
+    if (RM.matches || Math.abs(to - n) < .004) n = to;
+    wordV[k] = n;
+    fade(panels[k], n);
+    put(panels[k], 'transform', n === 1 ? 'none' : 'translate3d(0,' + ((1 - n) * (to ? 12 : -8)).toFixed(2) + 'px,0)');
+  });
+}
+// The screens of the phone: the next one slides over the one before.
+const screens = $$('#glass > .s'), tabs = $('#tabs'), statusBar = $('#sb');
+function placeScreens(v) {
+  screens.forEach((s, k) => {
+    const d = k - v, seen = Math.abs(d) < .999;
+    put(s, 'visibility', seen ? 'visible' : 'hidden');
+    if (seen) put(s, 'transform', 'translate3d(' + (d * (d > 0 ? 100 : 28)).toFixed(2) + '%,0,0)');
+  });
+  fade(tabs, clamp(v));
+  put(statusBar, 'color', v < .5 ? '#fff' : '');
+  glass.classList.toggle('dark', v > 3.5);
+}
+const glass = $('#glass'), screenAt = follower(120, 0, placeScreens);
+const chipsAt = follower(140, 0, v => fade($('#grpChips'), v)), batAt = follower(140, 0, v => fade($('#grpBat'), v));
+const phone2 = $('#phone2'), phone2At = follower(210, 0, v => {
+  fade(phone2, v);
+  put(phone2, 'transform', 'translate3d(' + ((1 - v) * 60).toFixed(1) + 'px,0,0) rotate(' + ((1 - v) * 4).toFixed(2) + 'deg)');
+});
+
 /* ---------- house state per chapter ---------- */
 const TOK = {
   E: [[220, 640], [214, 640], [440, 655], [826, 650], [440, 655], [440, 655]],
@@ -164,6 +239,13 @@ const pos = (el, x, y) => { el.style.left = x / 10 + '%'; el.style.top = y / 7.2
 const toks = {E: $('#tokE'), J: $('#tokJ'), L: $('#tokL')};
 const CH_BEFORE = {kitchen:'EE', living:'E', entrance:'E', bath:'EJ', bed:'J', laundry:'EL'};
 const CH_AFTER = {kitchen:'EJ', living:'L', entrance:'J', bath:'LE', bed:'J', laundry:'EL'};
+// Where each token is, in the units of the drawing (1000 × 720).
+const tokAt = {};
+for (const [k, x, y] of [['E', 220, 640], ['J', 178, 386], ['L', 470, 386]]) tokAt[k] = [follower(330, x, () => placeTok(k)), follower(330, y, () => placeTok(k))];
+function placeTok(k) {
+  put(toks[k], 'transform', 'translate3d(' + (tokAt[k][0].v / 1000 * houseW).toFixed(1) + 'px,' + (tokAt[k][1].v / 720 * houseH).toFixed(1) + 'px,0)');
+}
+function moveTok(k, x, y) { tokAt[k][0].to = x; tokAt[k][1].to = y; }
 const COL = {E:'#C0663F', J:'#7767B4', L:'#C46B7C'};
 const state = {task:false, fair:false, shop:false, rooms:{balcony:[.42, TX.late1], bath:[.36, TX.late1], bed:[1, TX.ok], kitchen:[.55, TX.today2], laundry:[.72, TX.tomorrow1], living:[.9, TX.ok]}};
 const NAMES = TX.rooms;
@@ -284,9 +366,9 @@ function doShop() {
   if (state.shop) return; state.shop = true;
   const g = $('#goBtn'); g.classList.remove('hint'); g.classList.add('on');
   g.replaceChildren(el('span', null, TX.shopOn), el('em', null, TX.shopDone));
-  toks.E.classList.add('out'); pos(toks.E, 958, 690);
-  if (active === 3) { stage.classList.add('duo'); paint(); }
-  setTimeout(() => $('#phone2').classList.add('in'), 500);
+  toks.E.classList.add('out'); moveTok('E', 958, 690);
+  if (active === 3) { stage.classList.add('duo'); at.duo.to = 1; }
+  setTimeout(() => { if (active === 3) showPhone2(true); }, 500);
   const word = 'Yogurt'; let k = 0; const ty = $('#typeJ');
   setTimeout(function type() { ty.textContent = word.slice(0, ++k); if (k < word.length) setTimeout(type, RM.matches ? 0 : 120); }, 1700);
   setTimeout(() => {
@@ -311,27 +393,27 @@ function lockTry(a) {
 
 /* ---------- chapter changes ---------- */
 let demo = null;
-const screens = $$('#glass > .s');
+function showPhone2(on) { phone2.classList.toggle('in', on); phone2At.to = on ? 1 : 0; }
 function enter(n) {
   active = n;
-  put(house, '--wT', KEYS[n].skyT); put(house, '--wB', KEYS[n].skyB);
+  topBar.classList.toggle('night', n >= 4);
   panels.forEach((w, k) => w.classList.toggle('on', k === n));
-  stage.classList.toggle('duo', n === 3 && state.shop);
-  screens.forEach((s, k) => { s.classList.toggle('on', k === n); s.classList.toggle('past', k < n); });
+  const duo = n === 3 && state.shop;
+  stage.classList.toggle('duo', duo); at.duo.to = duo ? 1 : 0;
+  screens.forEach((s, k) => s.classList.toggle('on', k === n));
+  // From far away, only the last step is shown.
+  if (Math.abs(n - screenAt.v) > 1.5) { screenAt.v = n - Math.sign(n - screenAt.v) * .98; placeScreens(screenAt.v); }
+  screenAt.to = n;
   $$('#tabs span').forEach(s => s.classList.toggle('on', +s.dataset.t === n));
-  $('#tabs').style.opacity = n === 0 ? 0 : 1;
-  $('#sb').style.color = n === 0 ? '#fff' : '';
   $('#clk').textContent = n === 0 ? '' : TX.clocks[n];
-  $('#glass').classList.toggle('dark', n >= 4);
-  house.classList.toggle('show-chips', n === 2);
-  house.classList.toggle('show-bat', n === 4);
+  chipsAt.to = n === 2 ? 1 : 0; batAt.to = n === 4 ? 1 : 0;
   for (const k in toks) {
     const out = state.shop && k === 'E' && n === 3;
     const [x, y] = out ? [958, 690] : TOK[k][n];
-    pos(toks[k], x, y);
+    moveTok(k, x, y);
     toks[k].classList.toggle('out', out);
   }
-  $('#phone2').classList.toggle('in', n === 3 && state.shop);
+  showPhone2(duo);
   teaMood = ['wave', 'sweep', 'wave', 'sweep', 'sweep', 'celebrate'][n];
   clearTimeout(demo);
   if (!RM.matches) {
@@ -360,7 +442,18 @@ function blink(t, every, dur, off) {
   return 1;
 }
 function rotAt(c, deg, p) { c.translate(p[0], p[1]); c.rotate(deg * Math.PI / 180); c.translate(-p[0], -p[1]); }
-function lay(c, k) { const r = TL[k], i = IM[k]; if (i.complete && i.naturalWidth) c.drawImage(i, r[0], r[1], r[2], r[3]); }
+// Each part of Tea is resized once and kept: scaling big pictures at every
+// frame is what costs the most.
+let current = null;
+function part(T, k) {
+  const r = TL[k], i = IM[k], s = T.el.width / T.frame[2];
+  if (T.small[k] || !i.complete || !i.naturalWidth) return T.small[k];
+  const m = T.small[k] = document.createElement('canvas');
+  m.width = Math.max(1, Math.ceil(r[2] * s)); m.height = Math.max(1, Math.ceil(r[3] * s));
+  const x = m.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, m.width, m.height);
+  return m;
+}
+function lay(c, k) { const r = TL[k], m = part(current, k); if (m) c.drawImage(m, r[0], r[1], r[2], r[3]); }
 function oval(c, x, y, rx, ry, col) { c.beginPath(); c.ellipse(x, y, Math.max(rx, .01), Math.max(ry, .01), 0, 0, Math.PI * 2); c.fillStyle = col; c.fill(); }
 function arm(c, k, sh, ang, mir) { c.save(); c.translate(sh[0], sh[1]); if (mir) c.scale(-1, 1); c.rotate(ang * Math.PI / 180); lay(c, k); c.restore(); }
 function eyes(c, list, fur, ink, open, happy) {
@@ -470,29 +563,60 @@ const TEAS = [
   {el: $('#teaW'), frame: [320, 0, 900, 1010], mood: () => 'wave', seen: false, t0: 0}
 ];
 function sizeTea(T) {
-  const r = T.el.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
-  T.el.width = Math.max(1, Math.round(r.width * d)); T.el.height = Math.max(1, Math.round(r.height * d));
+  const d = Math.min(2, devicePixelRatio || 1), w = Math.max(1, Math.round(T.el.offsetWidth * d)), h = Math.max(1, Math.round(T.el.offsetHeight * d));
+  if (T.el.width === w && T.el.height === h && T.small) return;
+  T.el.width = w; T.el.height = h; T.small = {};
 }
 const io = new IntersectionObserver(es => es.forEach(e => { const T = TEAS.find(x => x.el === e.target); if (T) T.seen = e.isIntersecting; }));
 TEAS.forEach(T => { sizeTea(T); io.observe(T.el); });
+// Prepares the parts of every Tea a few at a time while nothing else is
+// happening, so that nothing has to be made when an hour changes.
+const PARTS = [['tail', 'body', 'head', 'broom', 'dustpan', 'arm_open', 'arm_rest', 'arm_broom', 'arm_pan'], ['beach_base', 'beach_sun', 'beach_umbrella', 'beach_ear'], ['tail', 'body', 'head', 'arm_open', 'arm_rest']];
+const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 600}) : f => setTimeout(f, 60);
+let warming = 0;
+function warm() {
+  const turn = ++warming, jobs = TEAS.flatMap((T, i) => PARTS[i].map(k => [T, k]));
+  const next = () => {
+    if (turn !== warming || !jobs.length) return;
+    if (performance.now() - lastScroll < 250) { setTimeout(next, 250); return; }
+    const [T, k] = jobs.shift();
+    part(T, k);
+    idle(next);
+  };
+  idle(next);
+}
 let lastMood = '';
 function drawTea(T, now) {
   const c = T.el.getContext('2d'), [fx0, fy0, fw] = T.frame, s = T.el.width / fw;
+  current = T;
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, T.el.width, T.el.height);
   c.setTransform(s, 0, 0, s, -fx0 * s, -fy0 * s);
-  const mood = T.mood();
+  const mood = T.drawn = T.mood();
   if (T === TEAS[0] && mood !== lastMood) { lastMood = mood; T.t0 = now; }
   const t = RM.matches ? STILL[mood] : (now - T.t0) / 1000 + (mood === 'celebrate' ? 0 : 1);
   mood === 'relax' ? beach(c, t) : standing(c, t, mood);
 }
-let lastTea = 0;
+// One loop for everything: first the scroll, then Tea (60 frames a second,
+// 30 while the page moves; nothing at all when she is out of sight).
+let lastTea = 0, before = 0, inStory = true, calm = false;
 function loop(now) {
-  // While the page scrolls, Tea moves at 30 frames a second: the scroll comes first.
-  if (now - lastScroll > 200 || now - lastTea > 30) {
-    lastTea = now;
-    TEAS.forEach(T => { if (T.seen || RM.matches) drawTea(T, now); });
+  const dt = Math.min(64, now - before || 16); before = now;
+  const y = scrollY;
+  if (y !== seenY) {
+    seenY = y; lastScroll = now;
+    topBar.classList.toggle('solid', storyEnd - seenY < 74);
+    inStory = seenY < storyEnd;
   }
-  if (!RM.matches) requestAnimationFrame(loop);
+  // The small endless animations (clouds, hints) wait until the page is still:
+  // in Safari they are what makes a scroll stutter.
+  const still = inStory && now - lastScroll > 260;
+  if (still !== calm) { calm = still; stage.classList.toggle('calm', calm); }
+  if (inStory) { follow(dt); if (dirty) paint(); }
+  if (now - lastTea > (now - lastScroll < 200 ? 31 : 14)) {
+    lastTea = now;
+    TEAS.forEach(T => { if (T.seen && (!RM.matches || T.drawn !== T.mood())) drawTea(T, now); });
+  }
+  requestAnimationFrame(loop);
 }
 
 /* ---------- wiring ---------- */
@@ -510,21 +634,18 @@ $$('.try').forEach(b => b.addEventListener('click', () => {
   else { tapOn($({task: '#taskBtn', fair: '#fairBtn', shop: '#goBtn', room: '.room[data-room="bath"]'}[a])); go(); }
 }));
 if (!RM.matches && matchMedia('(pointer:fine)').matches) {
-  let mq = false;
-  addEventListener('pointermove', e => {
-    mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
-    if (!mq) { mq = true; requestAnimationFrame(() => { put(phone, 'translate', (mx * 10).toFixed(1) + 'px ' + (my * 6).toFixed(1) + 'px'); placeHouse(); mq = false; }); }
-  }, {passive: true});
+  addEventListener('pointermove', e => { at.mx.to = e.clientX / vw * 2 - 1; at.my.to = e.clientY / vh * 2 - 1; }, {passive: true});
 }
-let ticking = false;
-addEventListener('scroll', () => { lastScroll = performance.now(); if (!ticking) { ticking = true; requestAnimationFrame(() => { paint(); ticking = false; }); } }, {passive: true});
-const ro = new ResizeObserver(() => { fit(); measure(); paint(); TEAS.forEach(sizeTea); if (RM.matches) TEAS.forEach(T => drawTea(T, performance.now())); });
-ro.observe(stage);
-fit(); measure(); paint();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fit(); measure(); paint(); });
-addEventListener('load', () => { measure(); paint(); });
+const relayout = () => { fit(); measure(); dirty = true; };
+new ResizeObserver(() => { relayout(); TEAS.forEach(sizeTea); warm(); }).observe(stage);
+new ResizeObserver(() => { measure(); dirty = true; }).observe(document.body);
+relayout(); paint(); placeScreens(screenAt.v);
+for (const k in toks) { toks[k].style.left = 0; toks[k].style.top = 0; }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+addEventListener('load', relayout);
 setTimeout(() => $('#note').classList.add('in'), RM.matches ? 0 : 900);
-Promise.all(Object.values(IM).map(i => i.decode ? i.decode().catch(() => {}) : null)).then(() => { if (RM.matches) TEAS.forEach(T => drawTea(T, 0)); });
-if (RM.matches) TEAS.forEach(T => drawTea(T, 0)); else requestAnimationFrame(loop);
+Promise.all(Object.values(IM).map(i => i.decode ? i.decode().catch(() => {}) : null)).then(() => { warm(); if (RM.matches) TEAS.forEach(T => drawTea(T, 0)); });
+if (RM.matches) TEAS.forEach(T => drawTea(T, 0));
+requestAnimationFrame(loop);
 RM.addEventListener('change', () => location.reload());
 }
